@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naujienos – Stocki</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="/dashboard.html">Stocki</a>
+        <div class="header__user">
+            <span id="username"></span>
+            <button id="logout-button" class="button button--ghost" type="button">Atsijungti</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <a class="back-link" href="/dashboard.html">← Mano akcijos</a>
+
+        <div class="page-title">
+            <h1>
+                <span id="company-name"></span>
+                <span id="company-ticker" class="ticker"></span>
+            </h1>
+            <button id="refresh-button" class="button" type="button">Gauti naujienas</button>
+        </div>
+
+        <div id="competitors" class="competitors" hidden>
+            <span class="muted">Konkurentai:</span>
+            <ul id="competitor-list" class="competitor-list"></ul>
+        </div>
+
+        <p id="loading" class="message message--info" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            Gaunamos ir analizuojamos naujienos… Tai gali užtrukti iki minutės.
+        </p>
+        <p id="page-message" class="message" role="alert" hidden></p>
+
+        <ul id="article-list" class="article-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+            Naujienų dar nėra. Paspauskite „Gauti naujienas“.
+        </p>
+    </main>
+
+    <script type="module" src="/js/company.js"></script>
+</body>
+</html>

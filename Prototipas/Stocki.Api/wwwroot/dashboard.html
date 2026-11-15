@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mano akcijos – Stocki</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="/dashboard.html">Stocki</a>
+        <div class="header__user">
+            <span id="username"></span>
+            <button id="logout-button" class="button button--ghost" type="button">Atsijungti</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-title">
+            <h1>Mano akcijos</h1>
+            <button id="open-add-dialog" class="button" type="button">+ Pridėti akciją</button>
+        </div>
+
+        <p id="page-message" class="message" role="alert" hidden></p>
+
+        <ul id="followed-list" class="company-grid"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+            Dar nesekate jokių įmonių. Paspauskite „Pridėti akciją“.
+        </p>
+    </main>
+
+    <dialog id="add-dialog" class="dialog">
+        <h2>Pridėti akciją</h2>
+        <ul id="available-list" class="available-list"></ul>
+        <button id="close-add-dialog" class="button button--ghost" type="button">Uždaryti</button>
+    </dialog>
+
+    <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

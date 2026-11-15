@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stocki – prisijungimas</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+    <main class="card auth-card">
+        <p class="logo">Stocki</p>
+        <h1 id="auth-title">Prisijungimas</h1>
+
+        <form id="auth-form" class="form" novalidate>
+            <label class="form__field">
+                Vartotojo vardas
+                <input name="username" type="text" autocomplete="username" required>
+            </label>
+            <label class="form__field">
+                Slaptažodis
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+
+            <p id="error-message" class="message" role="alert" hidden></p>
+
+            <button id="submit-button" class="button" type="submit">Prisijungti</button>
+        </form>
+
+        <p class="auth-card__switch">
+            <span id="switch-question">Neturite paskyros?</span>
+            <button id="switch-button" class="link-button" type="button">Registruotis</button>
+        </p>
+    </main>
+
+    <script type="module" src="/js/login.js"></script>
+</body>
+</html>

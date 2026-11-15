@@ -1,0 +1,416 @@
+:root {
+    --color-background: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-border: #dfe3ea;
+    --color-text: #1c2533;
+    --color-muted: #667085;
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #1e40af;
+
+    --color-positive: #067647;
+    --color-positive-bg: #dcfae6;
+    --color-negative: #b42318;
+    --color-negative-bg: #fee4e2;
+    --color-neutral: #475467;
+    --color-neutral-bg: #eaecf0;
+    --color-info-bg: #e0eaff;
+
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    line-height: 1.25;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Bendri elementai ---------- */
+
+.container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+.ticker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+}
+
+.empty-state {
+    padding: 32px;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    text-decoration: none;
+}
+
+/* ---------- Mygtukai ---------- */
+
+.button {
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.button--ghost {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.button--ghost:hover:not(:disabled) {
+    background: var(--color-background);
+}
+
+.button--small {
+    padding: 5px 12px;
+    font-size: 0.875rem;
+}
+
+.link-button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------- Pranešimai ---------- */
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.message[hidden] {
+    display: none;
+}
+
+.message--info {
+    background: var(--color-info-bg);
+}
+
+.message--success {
+    background: var(--color-positive-bg);
+    color: var(--color-positive);
+}
+
+.message--error {
+    background: var(--color-negative-bg);
+    color: var(--color-negative);
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Antraštė ---------- */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Prisijungimas ---------- */
+
+.auth-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+}
+
+.auth-card h1 {
+    margin: 8px 0 24px;
+    font-size: 1.5rem;
+}
+
+.auth-card__switch {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.form {
+    display: grid;
+    gap: 16px;
+}
+
+.form__field {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form__field input {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form__field input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -1px;
+}
+
+/* ---------- Akcijų sąrašas ---------- */
+
+.company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.company-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.company-card__link {
+    display: grid;
+    gap: 2px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.company-card__link:hover .company-card__name {
+    color: var(--color-primary);
+}
+
+.company-card__name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 24px;
+    border: none;
+    border-radius: var(--radius);
+}
+
+.dialog::backdrop {
+    background: rgba(16, 24, 40, 0.4);
+}
+
+.available-list {
+    margin: 16px 0;
+}
+
+.available-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ---------- Konkurentai ---------- */
+
+.competitors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: -8px 0 20px;
+}
+
+.competitors[hidden] {
+    display: none;
+}
+
+.competitor-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.competitor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+}
+
+.competitor a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.competitor a:hover {
+    color: var(--color-primary);
+}
+
+.competitor .link-button {
+    font-size: 0.85rem;
+}
+
+/* ---------- Naujienos ---------- */
+
+.article-list {
+    display: grid;
+    gap: 16px;
+}
+
+.article {
+    padding: 18px 20px;
+}
+
+.article__title {
+    font-size: 1.05rem;
+}
+
+.article__title a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.article__title a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.article__meta {
+    margin: 4px 0 10px;
+    font-size: 0.85rem;
+}
+
+.article__summary {
+    margin: 0 0 12px;
+}
+
+.article__badges {
+    display: flex;
+    gap: 8px;
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge--positive {
+    background: var(--color-positive-bg);
+    color: var(--color-positive);
+}
+
+.badge--negative {
+    background: var(--color-negative-bg);
+    color: var(--color-negative);
+}

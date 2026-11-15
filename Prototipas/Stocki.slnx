@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Stocki.Api/Stocki.Api.csproj" />
+  <Project Path="Stocki.Core/Stocki.Core.csproj" />
+  <Project Path="Stocki.Services/Stocki.Services.csproj" />
+  <Project Path="Stocki.Tests/Stocki.Tests.csproj" />
+</Solution>

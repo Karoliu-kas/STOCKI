@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Vietinė SQLite duomenų bazė
+*.db
+*.db-shm
+*.db-wal
