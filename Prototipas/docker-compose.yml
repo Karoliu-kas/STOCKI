@@ -1,0 +1,27 @@
+# Paleidimas viena komanda (iš Prototipas katalogo):  docker compose up --build
+# Programa pasiekiama: http://localhost:8080
+services:
+  stocki:
+    build: .
+    image: stocki:latest
+    ports:
+      - "8080:8080"
+    # Konfigūracija (API raktai ir kt.) ateina iš aplinkos kintamųjų, aprašytų .env faile (žr. .env.example)
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    # SQLite DB ir Data Protection raktai saugomi volume'e, ne konteinerio sluoksnyje
+    volumes:
+      - stocki-data:/app/data
+    # Nulūžus procesui Docker konteinerį paleidžia iš naujo (išskyrus kai sustabdytas rankiniu būdu)
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  stocki-data:

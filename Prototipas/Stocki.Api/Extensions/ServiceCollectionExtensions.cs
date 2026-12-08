@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Stocki.Core.Analysis;
 using Stocki.Core.Auth;
 using Stocki.Core.Interfaces;
@@ -18,6 +19,23 @@ public static class ServiceCollectionExtensions
         services.AddScoped<NewsFeedService>();
         services.AddScoped<ArticleQueryService>();
         services.AddScoped<AuthService>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// Data Protection raktais šifruojamas ir pasirašomas prisijungimo slapukas. Raktai saugomi faile
+    /// (konteineryje – docker volume), todėl po perkrovimo ar kitame serverio procese slapukas vis tiek galioja.
+    /// </summary>
+    public static IServiceCollection AddStockiDataProtection(this IServiceCollection services, IConfiguration configuration)
+    {
+        var dataProtection = services.AddDataProtection().SetApplicationName("Stocki");
+        var keysPath = configuration["DataProtection:KeysPath"];
+
+        if (!string.IsNullOrWhiteSpace(keysPath))
+        {
+            dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+        }
 
         return services;
     }

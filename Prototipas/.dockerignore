@@ -1,0 +1,14 @@
+# Į Docker build kontekstą siunčiama tik tai, ko reikia programai sukompiliuoti
+**/bin/
+**/obj/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.env
+.vs/
+Stocki.Tests/
+Stocki.Evaluation/
+docs/
+scripts/
+evaluation/
+docker-data/

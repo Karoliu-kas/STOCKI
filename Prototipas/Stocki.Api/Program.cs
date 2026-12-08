@@ -14,6 +14,7 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddStockiCore(builder.Configuration);
 builder.Services.AddStockiInfrastructure(builder.Configuration);
+builder.Services.AddStockiDataProtection(builder.Configuration);
 builder.Services.AddCookieAuthentication();
 
 // /health tikrina, ar programa veikia ir pasiekia duomenų bazę (naudoja Docker healthcheck ir pasiekiamumo bandymas)
@@ -30,7 +31,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// Konteineryje HTTPS nėra (TLS užbaigia debesies platforma arba jo nereikia vietoje), todėl išjungiama per konfigūraciją
+if (app.Configuration.GetValue("UseHttpsRedirection", defaultValue: true))
+{
+    app.UseHttpsRedirection();
+}
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
 

@@ -1,0 +1,15 @@
+# Gedimų imitavimas (fault injection) pasiekiamumo bandymui.
+# NewsAPI ir Gemini adresai nukreipiami į neegzistuojantį domeną (.invalid niekada neišsprendžiamas),
+# todėl abu išoriniai servisai "neveikia". Svetainė ir išsaugotos naujienos turi likti pasiekiamos,
+# o "Atnaujinti naujienas" turi grąžinti tvarkingą pranešimą.
+#
+# Paleidimas:  docker compose -f docker-compose.yml -f docker-compose.faults.yml up -d --build
+# Grąžinimas:  docker compose up -d
+services:
+  stocki:
+    environment:
+      NewsApi__UseSampleData: "false"
+      NewsApi__ApiKey: "fault-injection"
+      NewsApi__BaseUrl: "http://newsapi.unreachable.invalid/v2/"
+      Gemini__ApiKey: "fault-injection"
+      Gemini__BaseUrl: "http://gemini.unreachable.invalid/v1beta/"
