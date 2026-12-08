@@ -23,6 +23,22 @@
 
         <p id="page-message" class="message" role="alert" hidden></p>
 
+        <section class="card settings">
+            <h2>Organizacijos nustatymai</h2>
+            <form id="settings-form" class="settings__form" novalidate>
+                <label class="form__field settings__field">
+                    Minimalus naujienos svarbos balas (1–10)
+                    <input id="min-importance" name="minImportanceScore" type="number" min="1" max="10" step="1" required>
+                </label>
+                <button id="settings-submit" class="button button--small" type="submit" hidden>Išsaugoti</button>
+            </form>
+            <p class="muted settings__hint">
+                Rodomos tik naujienos, kurių AI svarbos balas ne mažesnis už šį slenkstį.
+                Keisti gali tik administratorius.
+            </p>
+            <p id="settings-message" class="message" role="alert" hidden></p>
+        </section>
+
         <ul id="followed-list" class="company-grid"></ul>
         <p id="empty-state" class="empty-state" hidden>
             Dar nesekate jokių įmonių. Paspauskite „Pridėti akciją“.

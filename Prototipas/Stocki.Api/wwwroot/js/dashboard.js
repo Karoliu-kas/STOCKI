@@ -1,5 +1,5 @@
 import { apiRequest } from './api.js';
-import { createElement, showMessage } from './dom.js';
+import { createElement, showMessage, hideMessage } from './dom.js';
 import { initHeader, isAdmin } from './layout.js';
 
 const followedList = document.getElementById('followed-list');
@@ -8,6 +8,10 @@ const pageMessage = document.getElementById('page-message');
 const addDialog = document.getElementById('add-dialog');
 const availableList = document.getElementById('available-list');
 const openAddDialogButton = document.getElementById('open-add-dialog');
+const settingsForm = document.getElementById('settings-form');
+const minImportanceInput = document.getElementById('min-importance');
+const settingsSubmit = document.getElementById('settings-submit');
+const settingsMessage = document.getElementById('settings-message');
 
 let currentUser = null;
 
@@ -82,12 +86,43 @@ async function changeFollow(companyId, method) {
     }
 }
 
+async function loadSettings() {
+    try {
+        const settings = await apiRequest('organization/settings');
+        minImportanceInput.value = settings.minImportanceScore;
+    } catch (error) {
+        showMessage(settingsMessage, error.message, 'error');
+    }
+}
+
+async function saveSettings(event) {
+    event.preventDefault();
+    hideMessage(settingsMessage);
+
+    try {
+        // Ribas (1–10) tikrina serveris ir grąžina lietuvišką pranešimą; čia tik atmetami ne sveikieji skaičiai
+        const value = Number(minImportanceInput.value);
+        await apiRequest('organization/settings', {
+            method: 'PUT',
+            body: { minImportanceScore: Number.isInteger(value) ? value : 0 }
+        });
+        showMessage(settingsMessage, 'Nustatymas išsaugotas.', 'success');
+    } catch (error) {
+        showMessage(settingsMessage, error.message, 'error');
+    }
+}
+
 openAddDialogButton.addEventListener('click', () => addDialog.showModal());
 document.getElementById('close-add-dialog').addEventListener('click', () => addDialog.close());
+settingsForm.addEventListener('submit', saveSettings);
 
 currentUser = await initHeader();
 
 if (currentUser) {
-    openAddDialogButton.hidden = !isAdmin(currentUser);
-    await loadCompanies();
+    const admin = isAdmin(currentUser);
+    openAddDialogButton.hidden = !admin;
+    settingsSubmit.hidden = !admin;
+    minImportanceInput.disabled = !admin;
+
+    await Promise.all([loadCompanies(), loadSettings()]);
 }
