@@ -1,0 +1,14 @@
+# Kursinio darbo reikalavimai (neviešinami)
+reikalavimai/
+
+# Slapti aplinkos kintamieji (API raktai)
+.env
+
+# Vietinė SQLite duomenų bazė
+*.db
+*.db-shm
+*.db-wal
+
+# Docker volume'ų katalogai (jei naudojami bind mount vietoje named volume)
+docker-data/
+Prototipas/docker-data/
