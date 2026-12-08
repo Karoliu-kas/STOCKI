@@ -12,12 +12,16 @@ internal sealed class ArticleConfiguration : IEntityTypeConfiguration<Article>
             .HasConversion<string>()
             .HasMaxLength(16);
 
+        builder.HasOne(article => article.Organization)
+            .WithMany()
+            .HasForeignKey(article => article.OrganizationId);
+
         builder.HasOne(article => article.Company)
             .WithMany(company => company.Articles)
             .HasForeignKey(article => article.CompanyId);
 
-        // Ta pati naujiena tai pačiai įmonei negali būti išsaugota du kartus
-        builder.HasIndex(article => new { article.CompanyId, article.Url }).IsUnique();
-        builder.HasIndex(article => new { article.CompanyId, article.PublishedAt });
+        // Ta pati naujiena tai pačiai įmonei vienoje organizacijoje negali būti išsaugota du kartus
+        builder.HasIndex(article => new { article.OrganizationId, article.CompanyId, article.Url }).IsUnique();
+        builder.HasIndex(article => new { article.OrganizationId, article.CompanyId, article.PublishedAt });
     }
 }

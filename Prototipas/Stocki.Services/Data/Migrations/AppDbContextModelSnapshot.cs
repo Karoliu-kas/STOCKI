@@ -134,21 +134,6 @@ namespace Stocki.Services.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("CompanyUser", b =>
-                {
-                    b.Property<int>("FollowedCompaniesId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("FollowersId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("FollowedCompaniesId", "FollowersId");
-
-                    b.HasIndex("FollowersId");
-
-                    b.ToTable("UserCompanies", (string)null);
-                });
-
             modelBuilder.Entity("Stocki.Core.Models.Article", b =>
                 {
                     b.Property<int>("Id")
@@ -165,6 +150,9 @@ namespace Stocki.Services.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ImportanceScore")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("OrganizationId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("PublishedAt")
@@ -192,9 +180,11 @@ namespace Stocki.Services.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyId", "PublishedAt");
+                    b.HasIndex("CompanyId");
 
-                    b.HasIndex("CompanyId", "Url")
+                    b.HasIndex("OrganizationId", "CompanyId", "PublishedAt");
+
+                    b.HasIndex("OrganizationId", "CompanyId", "Url")
                         .IsUnique();
 
                     b.ToTable("Articles");
@@ -205,9 +195,6 @@ namespace Stocki.Services.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
-
-                    b.Property<DateTime?>("LastFetchedAt")
-                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -301,14 +288,105 @@ namespace Stocki.Services.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Stocki.Core.Models.Organization", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinImportanceScore")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Organizations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            MinImportanceScore = 1,
+                            Name = "Investavimo klubas VU"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            MinImportanceScore = 1,
+                            Name = "Kauno investuotojai"
+                        });
+                });
+
+            modelBuilder.Entity("Stocki.Core.Models.OrganizationCompany", b =>
+                {
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("LastFetchedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("OrganizationId", "CompanyId");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("OrganizationCompanies", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            OrganizationId = 1,
+                            CompanyId = 1
+                        },
+                        new
+                        {
+                            OrganizationId = 1,
+                            CompanyId = 2
+                        },
+                        new
+                        {
+                            OrganizationId = 1,
+                            CompanyId = 3
+                        },
+                        new
+                        {
+                            OrganizationId = 2,
+                            CompanyId = 1
+                        },
+                        new
+                        {
+                            OrganizationId = 2,
+                            CompanyId = 4
+                        },
+                        new
+                        {
+                            OrganizationId = 2,
+                            CompanyId = 5
+                        });
+                });
+
             modelBuilder.Entity("Stocki.Core.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(16)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
@@ -319,10 +397,46 @@ namespace Stocki.Services.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("OrganizationId");
+
                     b.HasIndex("Username")
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            OrganizationId = 1,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEZU59VDEwL4Xrz4shiYDEiw81GZRWrDbbRJlcvjD/6jNPOjaAz+eK2qOuH3uxub7g==",
+                            Role = "Admin",
+                            Username = "vu-admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            OrganizationId = 1,
+                            PasswordHash = "AQAAAAIAAYagAAAAEHLG/eTwgrtiz9hBItSYZMaue2R8G1WESL8B1aQiDAtN1fdJY9D4kilykhPLLEqkow==",
+                            Role = "Viewer",
+                            Username = "vu-viewer"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            OrganizationId = 2,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPN3GhUhRQiyqe7Vb7LHbfOlMkVXJtag0VueNVvMlF1CJU+FT+KYHTI1ZuQiZk2rrw==",
+                            Role = "Admin",
+                            Username = "kaunas-admin"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            OrganizationId = 2,
+                            PasswordHash = "AQAAAAIAAYagAAAAEMq6SABczMqk5RqeU/hwfTIPAvZ4s4ZNTh+ZqoGN8jrJjMtUjeBV5nQYZo1HcVMI1A==",
+                            Role = "Viewer",
+                            Username = "kaunas-viewer"
+                        });
                 });
 
             modelBuilder.Entity("CompanyCompetitors", b =>
@@ -340,21 +454,6 @@ namespace Stocki.Services.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("CompanyUser", b =>
-                {
-                    b.HasOne("Stocki.Core.Models.Company", null)
-                        .WithMany()
-                        .HasForeignKey("FollowedCompaniesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Stocki.Core.Models.User", null)
-                        .WithMany()
-                        .HasForeignKey("FollowersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("Stocki.Core.Models.Article", b =>
                 {
                     b.HasOne("Stocki.Core.Models.Company", "Company")
@@ -363,12 +462,57 @@ namespace Stocki.Services.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Stocki.Core.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Company");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("Stocki.Core.Models.OrganizationCompany", b =>
+                {
+                    b.HasOne("Stocki.Core.Models.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stocki.Core.Models.Organization", "Organization")
+                        .WithMany("FollowedCompanies")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("Stocki.Core.Models.User", b =>
+                {
+                    b.HasOne("Stocki.Core.Models.Organization", "Organization")
+                        .WithMany("Users")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
                 });
 
             modelBuilder.Entity("Stocki.Core.Models.Company", b =>
                 {
                     b.Navigation("Articles");
+                });
+
+            modelBuilder.Entity("Stocki.Core.Models.Organization", b =>
+                {
+                    b.Navigation("FollowedCompanies");
+
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

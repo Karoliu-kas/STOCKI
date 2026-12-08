@@ -1,43 +1,10 @@
 import { apiRequest } from './api.js';
 import { showMessage, hideMessage } from './dom.js';
 
-const MODES = {
-    login: {
-        endpoint: 'auth/login',
-        title: 'Prisijungimas',
-        submitText: 'Prisijungti',
-        switchQuestion: 'Neturite paskyros?',
-        switchText: 'Registruotis'
-    },
-    register: {
-        endpoint: 'auth/register',
-        title: 'Registracija',
-        submitText: 'Registruotis',
-        switchQuestion: 'Jau turite paskyrą?',
-        switchText: 'Prisijungti'
-    }
-};
-
+// Vieša registracija išjungta: vartotojai sukurti kartu su organizacijomis (žr. README)
 const form = document.getElementById('auth-form');
-const title = document.getElementById('auth-title');
 const submitButton = document.getElementById('submit-button');
-const switchQuestion = document.getElementById('switch-question');
-const switchButton = document.getElementById('switch-button');
 const errorMessage = document.getElementById('error-message');
-
-let currentMode = 'login';
-
-function setMode(mode) {
-    const config = MODES[mode];
-    currentMode = mode;
-
-    title.textContent = config.title;
-    submitButton.textContent = config.submitText;
-    switchQuestion.textContent = config.switchQuestion;
-    switchButton.textContent = config.switchText;
-    form.password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-    hideMessage(errorMessage);
-}
 
 async function handleSubmit(event) {
     event.preventDefault();
@@ -45,7 +12,7 @@ async function handleSubmit(event) {
     submitButton.disabled = true;
 
     try {
-        await apiRequest(MODES[currentMode].endpoint, {
+        await apiRequest('auth/login', {
             method: 'POST',
             body: { username: form.username.value, password: form.password.value }
         });
@@ -67,7 +34,4 @@ async function redirectIfLoggedIn() {
 }
 
 form.addEventListener('submit', handleSubmit);
-switchButton.addEventListener('click', () => setMode(currentMode === 'login' ? 'register' : 'login'));
-
-setMode('login');
 redirectIfLoggedIn();

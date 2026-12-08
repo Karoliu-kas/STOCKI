@@ -7,7 +7,6 @@ public sealed record CompanyDetailsResponse(
     string Name,
     string Ticker,
     bool IsFollowed,
-    DateTime? LastFetchedAt,
     IReadOnlyList<CompanyResponse> Competitors)
 {
     public static CompanyDetailsResponse From(
@@ -19,7 +18,6 @@ public sealed record CompanyDetailsResponse(
             company.Name,
             company.Ticker,
             followedIds.Contains(company.Id),
-            company.LastFetchedAt,
             competitors
                 .Select(competitor => CompanyResponse.From(competitor, followedIds.Contains(competitor.Id)))
                 .ToList());

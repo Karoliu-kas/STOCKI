@@ -1,6 +1,3 @@
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
-using Stocki.Services.Data;
 using Stocki.Services.Data.Repositories;
 
 namespace Stocki.Tests.Services;
@@ -12,19 +9,12 @@ public sealed class CompanyRepositoryTests : IDisposable
 {
     private const int NvidiaId = 3;
 
-    private readonly SqliteConnection _connection = new("DataSource=:memory:");
-    private readonly AppDbContext _dbContext;
+    private readonly SqliteTestDatabase _database = new();
     private readonly CompanyRepository _repository;
 
     public CompanyRepositoryTests()
     {
-        _connection.Open();
-
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(_connection).Options;
-        _dbContext = new AppDbContext(options);
-        _dbContext.Database.EnsureCreated();
-
-        _repository = new CompanyRepository(_dbContext);
+        _repository = new CompanyRepository(_database.DbContext);
     }
 
     [Fact]
@@ -58,9 +48,5 @@ public sealed class CompanyRepositoryTests : IDisposable
         }
     }
 
-    public void Dispose()
-    {
-        _dbContext.Dispose();
-        _connection.Dispose();
-    }
+    public void Dispose() => _database.Dispose();
 }

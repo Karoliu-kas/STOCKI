@@ -1,42 +1,72 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Stocki.Api.Contracts;
+using Stocki.Api.Extensions;
 using Stocki.Core.Interfaces;
 using Stocki.Core.News;
 
 namespace Stocki.Api.Controllers;
 
+/// <summary>
+/// Organizacijos naujienos. Organizacijos ID visada imamas iš prisijungusio vartotojo (User.GetOrganizationId()),
+/// todėl pakeitus ID užklausoje kitos organizacijos įrašas nerandamas ir grąžinama 404.
+/// </summary>
 [ApiController]
 [Authorize]
-[Route("api/companies/{companyId:int}/articles")]
-public sealed class ArticlesController(
-    ICompanyRepository companyRepository,
-    IArticleRepository articleRepository,
-    NewsFeedService newsFeedService) : ControllerBase
+public sealed class ArticlesController : ControllerBase
 {
-    [HttpGet]
-    public async Task<IReadOnlyList<ArticleResponse>> GetAll(int companyId, CancellationToken cancellationToken) =>
-        await GetArticlesAsync(companyId, cancellationToken);
+    private readonly ICompanyRepository _companyRepository;
+    private readonly IArticleRepository _articleRepository;
+    private readonly ArticleQueryService _articleQueryService;
+    private readonly NewsFeedService _newsFeedService;
 
-    [HttpPost("refresh")]
+    public ArticlesController(
+        ICompanyRepository companyRepository,
+        IArticleRepository articleRepository,
+        ArticleQueryService articleQueryService,
+        NewsFeedService newsFeedService)
+    {
+        _companyRepository = companyRepository;
+        _articleRepository = articleRepository;
+        _articleQueryService = articleQueryService;
+        _newsFeedService = newsFeedService;
+    }
+
+    [HttpGet("api/companies/{companyId:int}/articles")]
+    public async Task<IReadOnlyList<ArticleResponse>> GetByCompany(int companyId, CancellationToken cancellationToken) =>
+        await GetCompanyArticlesAsync(companyId, cancellationToken);
+
+    [HttpPost("api/companies/{companyId:int}/articles/refresh")]
     public async Task<ActionResult<NewsRefreshResponse>> Refresh(int companyId, CancellationToken cancellationToken)
     {
-        var company = await companyRepository.GetByIdAsync(companyId, cancellationToken);
+        var followedCompany = await _companyRepository.GetFollowedAsync(
+            User.GetOrganizationId(), companyId, cancellationToken);
 
-        if (company is null)
+        if (followedCompany is null)
         {
-            return NotFound();
+            return Problem("Jūsų organizacija šios įmonės neseka.", statusCode: StatusCodes.Status404NotFound);
         }
 
-        var result = await newsFeedService.RefreshAsync(company, cancellationToken);
-        var articles = await GetArticlesAsync(companyId, cancellationToken);
+        var result = await _newsFeedService.RefreshAsync(followedCompany, cancellationToken);
+        var articles = await GetCompanyArticlesAsync(companyId, cancellationToken);
 
         return new NewsRefreshResponse(result.Status, NewsRefreshMessages.For(result), articles);
     }
 
-    private async Task<IReadOnlyList<ArticleResponse>> GetArticlesAsync(int companyId, CancellationToken cancellationToken)
+    [HttpGet("api/articles/{id:int}")]
+    public async Task<ActionResult<ArticleResponse>> GetById(int id, CancellationToken cancellationToken)
     {
-        var articles = await articleRepository.GetByCompanyAsync(companyId, cancellationToken);
+        var article = await _articleRepository.GetByIdAsync(User.GetOrganizationId(), id, cancellationToken);
+
+        // 404, o ne 403: kitos organizacijos naudotojas net nesužino, kad toks įrašas egzistuoja
+        return article is null ? NotFound() : ArticleResponse.From(article);
+    }
+
+    private async Task<IReadOnlyList<ArticleResponse>> GetCompanyArticlesAsync(int companyId, CancellationToken cancellationToken)
+    {
+        var articles = await _articleQueryService.GetCompanyArticlesAsync(
+            User.GetOrganizationId(), companyId, cancellationToken);
+
         return articles.Select(ArticleResponse.From).ToList();
     }
 }

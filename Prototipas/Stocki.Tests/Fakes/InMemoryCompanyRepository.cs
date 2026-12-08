@@ -5,9 +5,9 @@ namespace Stocki.Tests.Fakes;
 
 internal sealed class InMemoryCompanyRepository : ICompanyRepository
 {
-    private readonly Dictionary<int, HashSet<int>> _followedByUser = [];
-
     public List<Company> Companies { get; } = [];
+
+    public List<OrganizationCompany> FollowedCompanies { get; } = [];
 
     public int UpdateCount { get; private set; }
 
@@ -21,35 +21,40 @@ internal sealed class InMemoryCompanyRepository : ICompanyRepository
         Task.FromResult<IReadOnlyList<Company>>(
             Companies.SingleOrDefault(company => company.Id == companyId)?.Competitors ?? []);
 
-    public Task<IReadOnlySet<int>> GetFollowedIdsAsync(int userId, CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlySet<int>>(FollowedBy(userId));
+    public Task<IReadOnlySet<int>> GetFollowedIdsAsync(int organizationId, CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlySet<int>>(ForOrganization(organizationId)
+            .Select(followed => followed.CompanyId)
+            .ToHashSet());
 
-    public Task FollowAsync(int userId, Company company, CancellationToken cancellationToken = default)
+    public Task<OrganizationCompany?> GetFollowedAsync(
+        int organizationId,
+        int companyId,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(ForOrganization(organizationId).SingleOrDefault(followed => followed.CompanyId == companyId));
+
+    public Task FollowAsync(int organizationId, int companyId, CancellationToken cancellationToken = default)
     {
-        FollowedBy(userId).Add(company.Id);
+        if (!ForOrganization(organizationId).Any(followed => followed.CompanyId == companyId))
+        {
+            FollowedCompanies.Add(new OrganizationCompany { OrganizationId = organizationId, CompanyId = companyId });
+        }
+
         return Task.CompletedTask;
     }
 
-    public Task UnfollowAsync(int userId, int companyId, CancellationToken cancellationToken = default)
+    public Task UnfollowAsync(int organizationId, int companyId, CancellationToken cancellationToken = default)
     {
-        FollowedBy(userId).Remove(companyId);
+        FollowedCompanies.RemoveAll(followed =>
+            followed.OrganizationId == organizationId && followed.CompanyId == companyId);
         return Task.CompletedTask;
     }
 
-    public Task UpdateAsync(Company company, CancellationToken cancellationToken = default)
+    public Task UpdateFollowedAsync(OrganizationCompany followedCompany, CancellationToken cancellationToken = default)
     {
         UpdateCount++;
         return Task.CompletedTask;
     }
 
-    private HashSet<int> FollowedBy(int userId)
-    {
-        if (!_followedByUser.TryGetValue(userId, out var followed))
-        {
-            followed = [];
-            _followedByUser[userId] = followed;
-        }
-
-        return followed;
-    }
+    private IEnumerable<OrganizationCompany> ForOrganization(int organizationId) =>
+        FollowedCompanies.Where(followed => followed.OrganizationId == organizationId);
 }

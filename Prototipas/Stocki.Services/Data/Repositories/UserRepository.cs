@@ -4,17 +4,17 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.Data.Repositories;
 
-internal sealed class UserRepository(AppDbContext dbContext) : IUserRepository
+internal sealed class UserRepository : IUserRepository
 {
-    public Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken = default) =>
-        dbContext.Users.SingleOrDefaultAsync(user => user.Username == username, cancellationToken);
+    private readonly AppDbContext _dbContext;
 
-    public Task<bool> ExistsAsync(string username, CancellationToken cancellationToken = default) =>
-        dbContext.Users.AnyAsync(user => user.Username == username, cancellationToken);
-
-    public async Task AddAsync(User user, CancellationToken cancellationToken = default)
+    public UserRepository(AppDbContext dbContext)
     {
-        dbContext.Users.Add(user);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        _dbContext = dbContext;
     }
+
+    public Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken = default) =>
+        _dbContext.Users
+            .Include(user => user.Organization)
+            .SingleOrDefaultAsync(user => user.Username == username, cancellationToken);
 }

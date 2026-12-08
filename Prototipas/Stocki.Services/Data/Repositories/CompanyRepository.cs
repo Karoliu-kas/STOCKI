@@ -4,71 +4,86 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.Data.Repositories;
 
-internal sealed class CompanyRepository(AppDbContext dbContext) : ICompanyRepository
+internal sealed class CompanyRepository : ICompanyRepository
 {
+    private readonly AppDbContext _dbContext;
+
+    public CompanyRepository(AppDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
     public async Task<IReadOnlyList<Company>> GetAllAsync(CancellationToken cancellationToken = default) =>
-        await dbContext.Companies
+        await _dbContext.Companies
             .AsNoTracking()
             .OrderBy(company => company.Name)
             .ToListAsync(cancellationToken);
 
     public async Task<Company?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
-        await dbContext.Companies.FindAsync([id], cancellationToken);
+        await _dbContext.Companies.FindAsync([id], cancellationToken);
 
     public async Task<IReadOnlyList<Company>> GetCompetitorsAsync(int companyId, CancellationToken cancellationToken = default) =>
-        await dbContext.Companies
+        await _dbContext.Companies
             .AsNoTracking()
             .Where(company => company.Id == companyId)
             .SelectMany(company => company.Competitors)
             .OrderBy(competitor => competitor.Name)
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlySet<int>> GetFollowedIdsAsync(int userId, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlySet<int>> GetFollowedIdsAsync(int organizationId, CancellationToken cancellationToken = default)
     {
-        var ids = await dbContext.Users
-            .Where(user => user.Id == userId)
-            .SelectMany(user => user.FollowedCompanies)
-            .Select(company => company.Id)
+        var ids = await ForOrganization(organizationId)
+            .Select(followed => followed.CompanyId)
             .ToListAsync(cancellationToken);
 
         return ids.ToHashSet();
     }
 
-    public async Task FollowAsync(int userId, Company company, CancellationToken cancellationToken = default)
-    {
-        var user = await GetUserWithFollowedCompaniesAsync(userId, cancellationToken);
+    public Task<OrganizationCompany?> GetFollowedAsync(
+        int organizationId,
+        int companyId,
+        CancellationToken cancellationToken = default) =>
+        ForOrganization(organizationId)
+            .AsNoTracking()
+            .Include(followed => followed.Company)
+            .SingleOrDefaultAsync(followed => followed.CompanyId == companyId, cancellationToken);
 
-        if (user.FollowedCompanies.Any(followed => followed.Id == company.Id))
+    public async Task FollowAsync(int organizationId, int companyId, CancellationToken cancellationToken = default)
+    {
+        var alreadyFollowed = await ForOrganization(organizationId)
+            .AnyAsync(followed => followed.CompanyId == companyId, cancellationToken);
+
+        if (alreadyFollowed)
         {
             return;
         }
 
-        user.FollowedCompanies.Add(company);
-        await dbContext.SaveChangesAsync(cancellationToken);
-    }
-
-    public async Task UnfollowAsync(int userId, int companyId, CancellationToken cancellationToken = default)
-    {
-        var user = await GetUserWithFollowedCompaniesAsync(userId, cancellationToken);
-        var company = user.FollowedCompanies.FirstOrDefault(followed => followed.Id == companyId);
-
-        if (company is null)
+        _dbContext.OrganizationCompanies.Add(new OrganizationCompany
         {
-            return;
-        }
-
-        user.FollowedCompanies.Remove(company);
-        await dbContext.SaveChangesAsync(cancellationToken);
+            OrganizationId = organizationId,
+            CompanyId = companyId
+        });
+        await _dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(Company company, CancellationToken cancellationToken = default)
+    public async Task UnfollowAsync(int organizationId, int companyId, CancellationToken cancellationToken = default)
     {
-        dbContext.Companies.Update(company);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        // Trinama tik šios organizacijos eilutė – kitų organizacijų sekimas nepaliečiamas
+        await ForOrganization(organizationId)
+            .Where(followed => followed.CompanyId == companyId)
+            .ExecuteDeleteAsync(cancellationToken);
     }
 
-    private Task<User> GetUserWithFollowedCompaniesAsync(int userId, CancellationToken cancellationToken) =>
-        dbContext.Users
-            .Include(user => user.FollowedCompanies)
-            .SingleAsync(user => user.Id == userId, cancellationToken);
+    public async Task UpdateFollowedAsync(OrganizationCompany followedCompany, CancellationToken cancellationToken = default)
+    {
+        // Atnaujinamas tik LastFetchedAt ir tik šios organizacijos eilutėje
+        await ForOrganization(followedCompany.OrganizationId)
+            .Where(followed => followed.CompanyId == followedCompany.CompanyId)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(followed => followed.LastFetchedAt, followedCompany.LastFetchedAt),
+                cancellationToken);
+    }
+
+    private IQueryable<OrganizationCompany> ForOrganization(int organizationId) =>
+        _dbContext.OrganizationCompanies.Where(followed => followed.OrganizationId == organizationId);
 }

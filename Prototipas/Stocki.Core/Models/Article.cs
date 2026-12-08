@@ -4,7 +4,11 @@ public class Article
 {
     public int Id { get; set; }
 
-    // Kuriai įmonei priklauso (ryšys vienas su daug)
+    // Kuriai organizacijai priklauso naujiena (kiekviena organizacija turi savo naujienų rinkinį)
+    public int OrganizationId { get; set; }
+    public Organization Organization { get; set; } = null!;
+
+    // Apie kurią įmonę naujiena (ryšys vienas su daug)
     public int CompanyId { get; set; }
     public Company Company { get; set; } = null!;
 

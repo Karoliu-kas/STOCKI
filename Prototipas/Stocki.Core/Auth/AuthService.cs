@@ -3,28 +3,19 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.Auth;
 
-public sealed class AuthService(IUserRepository userRepository, IPasswordHasher passwordHasher)
+/// <summary>
+/// Prisijungimo tikrinimas. Vieša registracija išjungta: vartotojai sukuriami kartu su organizacijomis
+/// (seed duomenys), nes naujas vartotojas negali pats pasirinkti, kurios organizacijos duomenis matys.
+/// </summary>
+public sealed class AuthService
 {
-    /// <summary>
-    /// Sukuria naują vartotoją. Grąžina null, jei toks vartotojo vardas jau užimtas.
-    /// </summary>
-    public async Task<User?> RegisterAsync(string username, string password, CancellationToken cancellationToken = default)
+    private readonly IUserRepository _userRepository;
+    private readonly IPasswordHasher _passwordHasher;
+
+    public AuthService(IUserRepository userRepository, IPasswordHasher passwordHasher)
     {
-        username = username.Trim();
-
-        if (await userRepository.ExistsAsync(username, cancellationToken))
-        {
-            return null;
-        }
-
-        var user = new User
-        {
-            Username = username,
-            PasswordHash = passwordHasher.Hash(password)
-        };
-
-        await userRepository.AddAsync(user, cancellationToken);
-        return user;
+        _userRepository = userRepository;
+        _passwordHasher = passwordHasher;
     }
 
     /// <summary>
@@ -32,9 +23,9 @@ public sealed class AuthService(IUserRepository userRepository, IPasswordHasher 
     /// </summary>
     public async Task<User?> AuthenticateAsync(string username, string password, CancellationToken cancellationToken = default)
     {
-        var user = await userRepository.GetByUsernameAsync(username.Trim(), cancellationToken);
+        var user = await _userRepository.GetByUsernameAsync(username.Trim(), cancellationToken);
 
-        return user is not null && passwordHasher.Verify(user.PasswordHash, password)
+        return user is not null && _passwordHasher.Verify(user.PasswordHash, password)
             ? user
             : null;
     }

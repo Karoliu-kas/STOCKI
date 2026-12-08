@@ -16,6 +16,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<INewsAnalyzer, NewsAnalyzer>();
         services.AddScoped<NewsFeedService>();
+        services.AddScoped<ArticleQueryService>();
         services.AddScoped<AuthService>();
 
         return services;

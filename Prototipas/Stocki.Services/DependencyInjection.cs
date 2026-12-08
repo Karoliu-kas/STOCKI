@@ -25,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ICompanyRepository, CompanyRepository>();
         services.AddScoped<IArticleRepository, ArticleRepository>();
+        services.AddScoped<IOrganizationRepository, OrganizationRepository>();
         services.AddSingleton<IPasswordHasher, IdentityPasswordHasher>();
 
         services.AddNewsApi(configuration);

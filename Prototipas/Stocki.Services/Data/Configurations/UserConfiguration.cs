@@ -15,8 +15,15 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasIndex(user => user.Username).IsUnique();
 
-        builder.HasMany(user => user.FollowedCompanies)
-            .WithMany(company => company.Followers)
-            .UsingEntity(join => join.ToTable("UserCompanies"));
+        // Rolė saugoma tekstu ("Admin"/"Viewer"), kad DB būtų lengva skaityti
+        builder.Property(user => user.Role)
+            .HasConversion<string>()
+            .HasMaxLength(16);
+
+        builder.HasOne(user => user.Organization)
+            .WithMany(organization => organization.Users)
+            .HasForeignKey(user => user.OrganizationId);
+
+        builder.HasData(SeedData.Users);
     }
 }

@@ -8,6 +8,7 @@ namespace Stocki.Core.News;
 
 /// <summary>
 /// Pagrindinis modulis: gauna naujas įmonės naujienas, jas atrenka, perduoda AI analizei ir išsaugo.
+/// Viskas vyksta vienos organizacijos kontekste: dublikatai ir cooldown tikrinami tik jos ribose.
 /// </summary>
 public sealed class NewsFeedService(
     INewsSource newsSource,
@@ -20,17 +21,23 @@ public sealed class NewsFeedService(
 {
     private readonly NewsFeedOptions _options = options.Value;
 
-    public async Task<NewsRefreshResult> RefreshAsync(Company company, CancellationToken cancellationToken = default)
+    /// <param name="followedCompany">Organizacijos sekama įmonė (iš jos imama ir organizacija, ir įmonė).</param>
+    public async Task<NewsRefreshResult> RefreshAsync(
+        OrganizationCompany followedCompany,
+        CancellationToken cancellationToken = default)
     {
+        var organizationId = followedCompany.OrganizationId;
+        var company = followedCompany.Company;
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
-        if (WasRecentlyRefreshed(company, now))
+        if (WasRecentlyRefreshed(followedCompany, now))
         {
             return new NewsRefreshResult(NewsRefreshStatus.RecentlyRefreshed);
         }
 
         // Prašoma tik naujienų, naujesnių už jau turimas. Dublikatai ties riba atmetami pagal URL.
-        var publishedAfter = await articleRepository.GetLatestPublishedAtAsync(company.Id, cancellationToken);
+        var publishedAfter = await articleRepository.GetLatestPublishedAtAsync(
+            organizationId, company.Id, cancellationToken);
 
         IReadOnlyList<NewsItem> items;
         try
@@ -45,8 +52,9 @@ public sealed class NewsFeedService(
                 : NewsRefreshStatus.SourceUnavailable);
         }
 
-        var candidates = await SelectCandidatesAsync(company.Id, items, cancellationToken);
-        var (newArticles, failedCount) = await AnalyzeAsync(company, candidates, now, cancellationToken);
+        var candidates = await SelectCandidatesAsync(organizationId, company.Id, items, cancellationToken);
+        var (newArticles, failedCount) = await AnalyzeAsync(
+            organizationId, company, candidates, now, cancellationToken);
 
         if (newArticles.Count > 0)
         {
@@ -56,8 +64,8 @@ public sealed class NewsFeedService(
         // Jei kažko nepavyko apdoroti, laikas neatnaujinamas, kad vartotojas galėtų iš karto bandyti dar kartą
         if (failedCount == 0)
         {
-            company.LastFetchedAt = now;
-            await companyRepository.UpdateAsync(company, cancellationToken);
+            followedCompany.LastFetchedAt = now;
+            await companyRepository.UpdateFollowedAsync(followedCompany, cancellationToken);
         }
 
         return new NewsRefreshResult(
@@ -66,11 +74,12 @@ public sealed class NewsFeedService(
             failedCount);
     }
 
-    private bool WasRecentlyRefreshed(Company company, DateTime now) =>
-        company.LastFetchedAt is { } lastFetchedAt
+    private bool WasRecentlyRefreshed(OrganizationCompany followedCompany, DateTime now) =>
+        followedCompany.LastFetchedAt is { } lastFetchedAt
         && now - lastFetchedAt < _options.RefreshCooldown;
 
     private async Task<IReadOnlyList<NewsItem>> SelectCandidatesAsync(
+        int organizationId,
         int companyId,
         IReadOnlyList<NewsItem> items,
         CancellationToken cancellationToken)
@@ -81,7 +90,7 @@ public sealed class NewsFeedService(
             .ToList();
 
         var existingUrls = await articleRepository.GetExistingUrlsAsync(
-            companyId, longEnough.Select(item => item.Url), cancellationToken);
+            organizationId, companyId, longEnough.Select(item => item.Url), cancellationToken);
 
         return longEnough
             .Where(item => !existingUrls.Contains(item.Url))
@@ -91,6 +100,7 @@ public sealed class NewsFeedService(
     }
 
     private async Task<(List<Article> Articles, int FailedCount)> AnalyzeAsync(
+        int organizationId,
         Company company,
         IReadOnlyList<NewsItem> candidates,
         DateTime analyzedAt,
@@ -110,7 +120,7 @@ public sealed class NewsFeedService(
                 continue;
             }
 
-            articles.Add(CreateArticle(company.Id, item, analysis, analyzedAt));
+            articles.Add(CreateArticle(organizationId, company.Id, item, analysis, analyzedAt));
         }
 
         return (articles, failedCount);
@@ -124,9 +134,15 @@ public sealed class NewsFeedService(
             _ => NewsRefreshStatus.Updated
         };
 
-    private static Article CreateArticle(int companyId, NewsItem item, NewsAnalysis analysis, DateTime analyzedAt) =>
+    private static Article CreateArticle(
+        int organizationId,
+        int companyId,
+        NewsItem item,
+        NewsAnalysis analysis,
+        DateTime analyzedAt) =>
         new()
         {
+            OrganizationId = organizationId,
             CompanyId = companyId,
             Title = item.Title,
             Description = item.Description,

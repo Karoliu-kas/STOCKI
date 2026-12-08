@@ -6,6 +6,8 @@ public class User
     public string Username { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
 
-    // Įmonės, kurias vartotojas seka (ryšys daug su daug)
-    public List<Company> FollowedCompanies { get; set; } = [];
+    // Kuriai organizacijai priklauso vartotojas ir kokia jo rolė joje
+    public int OrganizationId { get; set; }
+    public Organization Organization { get; set; } = null!;
+    public UserRole Role { get; set; } = UserRole.Viewer;
 }

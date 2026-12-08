@@ -10,6 +10,8 @@ namespace Stocki.Tests.Core;
 
 public sealed class NewsFeedServiceTests
 {
+    private const int OrganizationId = 1;
+    private const int OtherOrganizationId = 2;
     private static readonly DateTime Now = new(2026, 11, 12, 12, 0, 0, DateTimeKind.Utc);
 
     private readonly FakeNewsSource _newsSource = new();
@@ -18,6 +20,12 @@ public sealed class NewsFeedServiceTests
     private readonly InMemoryCompanyRepository _companyRepository = new();
     private readonly NewsFeedOptions _options = new();
     private readonly Company _apple = new() { Id = 1, Name = "Apple", Ticker = "AAPL", SearchQuery = "Apple" };
+    private readonly OrganizationCompany _appleFollowed;
+
+    public NewsFeedServiceTests()
+    {
+        _appleFollowed = new OrganizationCompany { OrganizationId = OrganizationId, CompanyId = _apple.Id, Company = _apple };
+    }
 
     private NewsFeedService CreateService() => new(
         _newsSource,
@@ -41,7 +49,7 @@ public sealed class NewsFeedServiceTests
     {
         _newsSource.Items.Add(CreateItem("https://news.com/apple"));
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.Updated, result.Status);
         Assert.Equal(1, result.AddedCount);
@@ -49,10 +57,11 @@ public sealed class NewsFeedServiceTests
         var saved = Assert.Single(_articleRepository.Articles);
         Assert.Equal("https://news.com/apple", saved.Url);
         Assert.Equal(_apple.Id, saved.CompanyId);
+        Assert.Equal(OrganizationId, saved.OrganizationId);
         Assert.Equal(FakeNewsAnalyzer.DefaultAnalysis.Summary, saved.Summary);
         Assert.Equal(FakeNewsAnalyzer.DefaultAnalysis.Sentiment, saved.Sentiment);
         Assert.Equal(FakeNewsAnalyzer.DefaultAnalysis.ImportanceScore, saved.ImportanceScore);
-        Assert.Equal(Now, _apple.LastFetchedAt);
+        Assert.Equal(Now, _appleFollowed.LastFetchedAt);
     }
 
     [Fact]
@@ -60,7 +69,7 @@ public sealed class NewsFeedServiceTests
     {
         _newsSource.Items.Add(CreateItem("https://news.com/short", textLength: _options.MinTextLength - 1));
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.NoNewArticles, result.Status);
         Assert.Empty(_newsAnalyzer.AnalyzedUrls);
@@ -73,7 +82,7 @@ public sealed class NewsFeedServiceTests
         _newsSource.Items.Add(CreateItem("https://news.com/short", textLength: 10));
         _newsSource.Items.Add(CreateItem("https://news.com/valid"));
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.Updated, result.Status);
         Assert.Equal(["https://news.com/valid"], _newsAnalyzer.AnalyzedUrls);
@@ -84,10 +93,10 @@ public sealed class NewsFeedServiceTests
     {
         _newsSource.ExceptionToThrow = new NewsSourceException(NewsSourceError.Unavailable, "Server is down");
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.SourceUnavailable, result.Status);
-        Assert.Null(_apple.LastFetchedAt);
+        Assert.Null(_appleFollowed.LastFetchedAt);
     }
 
     [Fact]
@@ -95,7 +104,7 @@ public sealed class NewsFeedServiceTests
     {
         _newsSource.ExceptionToThrow = new NewsSourceException(NewsSourceError.RateLimited, "Too many requests");
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.SourceRateLimited, result.Status);
     }
@@ -103,10 +112,10 @@ public sealed class NewsFeedServiceTests
     [Fact]
     public async Task RefreshAsync_ArticleWithAlreadySavedUrl_IsNotAnalyzedAgain()
     {
-        _articleRepository.Articles.Add(new Article { CompanyId = _apple.Id, Url = "https://news.com/old", PublishedAt = Now.AddDays(-1) });
+        _articleRepository.Articles.Add(new Article { OrganizationId = OrganizationId, CompanyId = _apple.Id, Url = "https://news.com/old", PublishedAt = Now.AddDays(-1) });
         _newsSource.Items.Add(CreateItem("https://news.com/old"));
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.NoNewArticles, result.Status);
         Assert.Empty(_newsAnalyzer.AnalyzedUrls);
@@ -119,7 +128,7 @@ public sealed class NewsFeedServiceTests
         _newsSource.Items.Add(CreateItem("https://news.com/apple"));
         _newsSource.Items.Add(CreateItem("https://news.com/apple"));
 
-        await CreateService().RefreshAsync(_apple);
+        await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Single(_newsAnalyzer.AnalyzedUrls);
     }
@@ -127,9 +136,9 @@ public sealed class NewsFeedServiceTests
     [Fact]
     public async Task RefreshAsync_RefreshedWithinCooldown_DoesNotCallSource()
     {
-        _apple.LastFetchedAt = Now - _options.RefreshCooldown / 2;
+        _appleFollowed.LastFetchedAt = Now - _options.RefreshCooldown / 2;
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.RecentlyRefreshed, result.Status);
         Assert.Equal(0, _newsSource.CallCount);
@@ -138,9 +147,9 @@ public sealed class NewsFeedServiceTests
     [Fact]
     public async Task RefreshAsync_CooldownExpired_CallsSource()
     {
-        _apple.LastFetchedAt = Now - _options.RefreshCooldown;
+        _appleFollowed.LastFetchedAt = Now - _options.RefreshCooldown;
 
-        await CreateService().RefreshAsync(_apple);
+        await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(1, _newsSource.CallCount);
     }
@@ -151,12 +160,12 @@ public sealed class NewsFeedServiceTests
         _newsAnalyzer.ShouldFail = true;
         _newsSource.Items.Add(CreateItem("https://news.com/apple"));
 
-        var result = await CreateService().RefreshAsync(_apple);
+        var result = await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(NewsRefreshStatus.AnalysisFailed, result.Status);
         Assert.Equal(1, result.FailedCount);
         Assert.Empty(_articleRepository.Articles);
-        Assert.Null(_apple.LastFetchedAt);
+        Assert.Null(_appleFollowed.LastFetchedAt);
         Assert.Equal(0, _companyRepository.UpdateCount);
     }
 
@@ -168,7 +177,7 @@ public sealed class NewsFeedServiceTests
         _newsSource.Items.Add(CreateItem("https://news.com/newest", hoursAgo: 1));
         _newsSource.Items.Add(CreateItem("https://news.com/middle", hoursAgo: 2));
 
-        await CreateService().RefreshAsync(_apple);
+        await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(["https://news.com/newest", "https://news.com/middle"], _newsAnalyzer.AnalyzedUrls);
     }
@@ -177,11 +186,46 @@ public sealed class NewsFeedServiceTests
     public async Task RefreshAsync_HasSavedArticles_RequestsOnlyNewerNews()
     {
         var latestPublishedAt = Now.AddHours(-5);
-        _articleRepository.Articles.Add(new Article { CompanyId = _apple.Id, Url = "https://news.com/a", PublishedAt = latestPublishedAt });
-        _articleRepository.Articles.Add(new Article { CompanyId = _apple.Id, Url = "https://news.com/b", PublishedAt = Now.AddDays(-2) });
+        _articleRepository.Articles.Add(new Article { OrganizationId = OrganizationId, CompanyId = _apple.Id, Url = "https://news.com/a", PublishedAt = latestPublishedAt });
+        _articleRepository.Articles.Add(new Article { OrganizationId = OrganizationId, CompanyId = _apple.Id, Url = "https://news.com/b", PublishedAt = Now.AddDays(-2) });
 
-        await CreateService().RefreshAsync(_apple);
+        await CreateService().RefreshAsync(_appleFollowed);
 
         Assert.Equal(latestPublishedAt, _newsSource.LastPublishedAfter);
+    }
+
+    [Fact]
+    public async Task RefreshAsync_SameUrlSavedByOtherOrganization_IsAnalyzedForThisOrganization()
+    {
+        // Dublikatų taisyklė galioja organizacijos ribose: B turima naujiena nekliudo A ją gauti
+        _articleRepository.Articles.Add(new Article
+        {
+            OrganizationId = OtherOrganizationId, CompanyId = _apple.Id, Url = "https://news.com/apple", PublishedAt = Now.AddDays(-1)
+        });
+        _newsSource.Items.Add(CreateItem("https://news.com/apple"));
+
+        var result = await CreateService().RefreshAsync(_appleFollowed);
+
+        Assert.Equal(NewsRefreshStatus.Updated, result.Status);
+        Assert.Equal(["https://news.com/apple"], _newsAnalyzer.AnalyzedUrls);
+        Assert.Equal(2, _articleRepository.Articles.Count(article => article.Url == "https://news.com/apple"));
+    }
+
+    [Fact]
+    public async Task RefreshAsync_OtherOrganizationRefreshedRecently_DoesNotBlockThisOrganization()
+    {
+        // Cooldown saugomas organizacijos ir įmonės ryšyje, todėl B atnaujinimas A neriboja
+        var otherFollowed = new OrganizationCompany
+        {
+            OrganizationId = OtherOrganizationId, CompanyId = _apple.Id, Company = _apple, LastFetchedAt = Now
+        };
+        var service = CreateService();
+
+        var otherResult = await service.RefreshAsync(otherFollowed);
+        var result = await service.RefreshAsync(_appleFollowed);
+
+        Assert.Equal(NewsRefreshStatus.RecentlyRefreshed, otherResult.Status);
+        Assert.NotEqual(NewsRefreshStatus.RecentlyRefreshed, result.Status);
+        Assert.Equal(1, _newsSource.CallCount);
     }
 }
