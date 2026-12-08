@@ -48,6 +48,7 @@ public sealed class CompaniesController : ControllerBase
         return CompanyDetailsResponse.From(company, competitors, followedIds);
     }
 
+    [Authorize(Roles = AuthorizationRoles.Admin)]
     [HttpPut("{id:int}/follow")]
     public async Task<IActionResult> Follow(int id, CancellationToken cancellationToken)
     {
@@ -62,6 +63,7 @@ public sealed class CompaniesController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = AuthorizationRoles.Admin)]
     [HttpDelete("{id:int}/follow")]
     public async Task<IActionResult> Unfollow(int id, CancellationToken cancellationToken)
     {

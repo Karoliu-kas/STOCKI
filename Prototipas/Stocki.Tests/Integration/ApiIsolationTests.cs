@@ -72,5 +72,34 @@ public sealed class ApiIsolationTests : IDisposable
         Assert.Equal(Stocki.Core.Models.UserRole.Viewer, me.Role);
     }
 
+    [Fact]
+    public async Task DeleteArticle_AdminOfOtherOrganization_Returns404AndKeepsArticle()
+    {
+        var articleOfB = await _factory.AddArticleAsync(SeedData.KaunasOrganizationId, AppleId, "https://news.com/b");
+        var adminA = await _factory.LoginAsync(SeedData.VuAdmin);
+        var viewerB = await _factory.LoginAsync(SeedData.KaunasViewer);
+
+        var response = await adminA.DeleteAsync($"/api/articles/{articleOfB.Id}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await viewerB.GetAsync($"/api/articles/{articleOfB.Id}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task FollowChanges_AdminOfOtherOrganization_DoNotChangeOtherOrganization()
+    {
+        var adminA = await _factory.LoginAsync(SeedData.VuAdmin);
+        var viewerB = await _factory.LoginAsync(SeedData.KaunasViewer);
+
+        // A administratorius bando keisti B sekamas įmones nurodydamas teisingus jų ID
+        await adminA.DeleteAsync($"/api/companies/{TeslaId}/follow");
+        await adminA.DeleteAsync($"/api/companies/{AppleId}/follow");
+
+        var companiesOfB = await viewerB.GetFromJsonAsync<List<CompanyResponse>>("/api/companies", JsonOptions.Default);
+        var followedByB = companiesOfB!.Where(company => company.IsFollowed).Select(company => company.Id).ToList();
+        Assert.Contains(TeslaId, followedByB);
+        Assert.Contains(AppleId, followedByB);
+    }
+
     public void Dispose() => _factory.Dispose();
 }

@@ -414,3 +414,13 @@ ul {
     background: var(--color-negative-bg);
     color: var(--color-negative);
 }
+
+/* hidden atributas turi slėpti elementą net jei jo klasė nustato display */
+[hidden] {
+    display: none !important;
+}
+
+.article__delete {
+    margin-left: auto;
+    color: #b42318;
+}

@@ -1,8 +1,13 @@
 import { apiRequest } from './api.js';
 
+const ROLE_LABELS = {
+    Admin: 'administratorius',
+    Viewer: 'skaitytojas'
+};
+
 /**
- * Užpildo puslapio antraštę (vartotojo vardas, atsijungimas).
- * Grąžina false ir nukreipia į prisijungimo puslapį, jei vartotojas neprisijungęs.
+ * Užpildo puslapio antraštę (vartotojas, organizacija, rolė, atsijungimas) ir grąžina prisijungusį vartotoją.
+ * Grąžina null ir nukreipia į prisijungimo puslapį, jei vartotojas neprisijungęs.
  */
 export async function initHeader() {
     let user;
@@ -11,12 +16,20 @@ export async function initHeader() {
         user = await apiRequest('auth/me');
     } catch {
         window.location.href = '/';
-        return false;
+        return null;
     }
 
-    document.getElementById('username').textContent = user.username;
+    document.getElementById('username').textContent =
+        `${user.username} · ${user.organizationName} (${ROLE_LABELS[user.role] ?? user.role})`;
     document.getElementById('logout-button').addEventListener('click', logout);
-    return true;
+    return user;
+}
+
+/**
+ * Ar vartotojui rodyti keitimo mygtukus. Tai tik patogumas – teises vis tiek tikrina serveris.
+ */
+export function isAdmin(user) {
+    return user?.role === 'Admin';
 }
 
 async function logout() {

@@ -36,6 +36,8 @@ public sealed class ArticlesController : ControllerBase
     public async Task<IReadOnlyList<ArticleResponse>> GetByCompany(int companyId, CancellationToken cancellationToken) =>
         await GetCompanyArticlesAsync(companyId, cancellationToken);
 
+    // Rolė tikrinama serveryje: Viewer gauna 403, net jei mygtukas fronte būtų parodytas
+    [Authorize(Roles = AuthorizationRoles.Admin)]
     [HttpPost("api/companies/{companyId:int}/articles/refresh")]
     public async Task<ActionResult<NewsRefreshResponse>> Refresh(int companyId, CancellationToken cancellationToken)
     {
@@ -60,6 +62,15 @@ public sealed class ArticlesController : ControllerBase
 
         // 404, o ne 403: kitos organizacijos naudotojas net nesužino, kad toks įrašas egzistuoja
         return article is null ? NotFound() : ArticleResponse.From(article);
+    }
+
+    [Authorize(Roles = AuthorizationRoles.Admin)]
+    [HttpDelete("api/articles/{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var deleted = await _articleRepository.DeleteAsync(User.GetOrganizationId(), id, cancellationToken);
+
+        return deleted ? NoContent() : NotFound();
     }
 
     private async Task<IReadOnlyList<ArticleResponse>> GetCompanyArticlesAsync(int companyId, CancellationToken cancellationToken)
