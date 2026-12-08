@@ -11,6 +11,7 @@ public static class AnalysisPrompt
 
         Rules:
         - Use ONLY the information in the article. Do not invent facts, numbers or quotes.
+        - Every number in the summary must appear in the article text. If unsure, write the summary without numbers.
         - "summary": 2-3 short sentences in Lithuanian, understandable for a beginner investor.
         - "sentiment": exactly one of "Positive", "Neutral", "Negative" – the tone of the news for the company's investors.
         - "importance": an integer from {{NewsAnalysis.MinImportanceScore}} to {{NewsAnalysis.MaxImportanceScore}} – how important this news is for a beginner investor in "{{companyName}}".

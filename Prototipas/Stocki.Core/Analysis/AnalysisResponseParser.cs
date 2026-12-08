@@ -9,9 +9,9 @@ namespace Stocki.Core.Analysis;
 /// </summary>
 public static class AnalysisResponseParser
 {
-    private const string SummaryField = "summary";
-    private const string SentimentField = "sentiment";
-    private const string ImportanceField = "importance";
+    public const string SummaryField = "summary";
+    public const string SentimentField = "sentiment";
+    public const string ImportanceField = "importance";
 
     public static bool TryParse(string? json, [NotNullWhen(true)] out NewsAnalysis? analysis)
     {

@@ -66,6 +66,50 @@ public sealed class NewsAnalyzerTests
         Assert.Equal(2, client.CallCount);
     }
 
+    private const string HallucinatedResponse =
+        """{"summary": "Apple akcijos pakilo 15 %.", "sentiment": "Positive", "importance": 8}""";
+
+    [Fact]
+    public async Task AnalyzeAsync_SummaryWithInventedNumberThenValid_RetriesAndReturnsValid()
+    {
+        var client = new FakeLanguageModelClient(
+            FakeLanguageModelClient.Returns(HallucinatedResponse),
+            FakeLanguageModelClient.Returns(ValidResponse));
+
+        var outcome = await CreateAnalyzer(client).AnalyzeWithDetailsAsync(Item, "Apple");
+
+        Assert.Equal("Apple pristatė naują produktą.", outcome.Analysis!.Summary);
+        Assert.Equal(2, outcome.Attempts);
+        Assert.Equal(1, outcome.RejectedByFilterCount);
+    }
+
+    [Fact]
+    public async Task AnalyzeAsync_SummaryAlwaysWithInventedNumber_ReturnsNullAfterThreeAttempts()
+    {
+        var client = new FakeLanguageModelClient(FakeLanguageModelClient.Returns(HallucinatedResponse));
+
+        var outcome = await CreateAnalyzer(client).AnalyzeWithDetailsAsync(Item, "Apple");
+
+        Assert.Null(outcome.Analysis);
+        Assert.Equal(3, client.CallCount);
+        Assert.Equal(3, outcome.RejectedByFilterCount);
+        Assert.Equal(0, outcome.InvalidResponseCount);
+    }
+
+    [Fact]
+    public async Task AnalyzeWithDetailsAsync_MixedFailures_CountsEachReason()
+    {
+        var client = new FakeLanguageModelClient(
+            FakeLanguageModelClient.Returns(InvalidResponse),
+            FakeLanguageModelClient.Throws(new LanguageModelException("Timeout")),
+            FakeLanguageModelClient.Returns(HallucinatedResponse));
+
+        var outcome = await CreateAnalyzer(client).AnalyzeWithDetailsAsync(Item, "Apple");
+
+        Assert.Null(outcome.Analysis);
+        Assert.Equal((1, 1, 1), (outcome.InvalidResponseCount, outcome.ServiceErrorCount, outcome.RejectedByFilterCount));
+    }
+
     [Fact]
     public async Task AnalyzeAsync_ServiceAlwaysUnavailable_ReturnsNull()
     {

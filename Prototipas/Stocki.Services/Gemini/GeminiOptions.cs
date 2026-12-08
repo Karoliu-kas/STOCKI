@@ -15,5 +15,11 @@ public sealed class GeminiOptions
     [Required]
     public string Model { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Atsitiktinumo laipsnis (0–2). 0 – deterministiškiausi atsakymai, tinka faktų santraukoms.
+    /// </summary>
+    [Range(0.0, 2.0)]
+    public double Temperature { get; set; }
+
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);
 }

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Apple shares edge higher as services revenue keeps growing",
+    "description": "Apple's services business, including the App Store and subscriptions, continued to grow in the latest quarter, helping to offset slower hardware sales.",
+    "content": "Analysts said the steady growth of recurring services revenue makes the company less dependent on iPhone sales cycles.",
+    "url": "https://example.com/stocki-sample/apple-services-growth",
+    "company": "Apple",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Apple faces supply chain questions ahead of holiday season",
+    "description": "Reports suggest Apple is working with suppliers to secure enough components for the holiday quarter, as investors watch for possible delays.",
+    "content": "Some analysts warned that any shortage could shift sales into the following quarter, while others expect only a minor impact.",
+    "url": "https://example.com/stocki-sample/apple-supply-chain",
+    "company": "Apple",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Microsoft cloud demand stays strong as AI spending rises",
+    "description": "Microsoft reported continued demand for its Azure cloud platform, driven by companies investing in artificial intelligence tools.",
+    "content": "Investors are watching whether the high spending on data centers will translate into long-term profit growth.",
+    "url": "https://example.com/stocki-sample/microsoft-cloud-demand",
+    "company": "Microsoft",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Microsoft shares little changed after gaming division update",
+    "description": "Microsoft gave an update on its gaming division, saying subscription numbers were stable but hardware sales declined.",
+    "content": "The gaming segment is a small part of total revenue, so analysts expect a limited effect on the stock.",
+    "url": "https://example.com/stocki-sample/microsoft-gaming-update",
+    "company": "Microsoft",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Nvidia stock rises on continued demand for AI chips",
+    "description": "Nvidia shares gained after several large technology companies confirmed plans to keep buying its data center chips.",
+    "content": "The company remains the main supplier of processors used to train AI models, although competition is increasing.",
+    "url": "https://example.com/stocki-sample/nvidia-chip-demand",
+    "company": "Nvidia",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Nvidia investors weigh impact of new export rules",
+    "description": "New export restrictions could limit Nvidia's sales of advanced chips to some countries, according to industry analysts.",
+    "content": "The company said it is reviewing the rules and expects to comply while serving customers in other markets.",
+    "url": "https://example.com/stocki-sample/nvidia-export-rules",
+    "company": "Nvidia",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Tesla shares fall after quarterly deliveries miss expectations",
+    "description": "Tesla delivered fewer vehicles than analysts had expected in the last quarter, as competition in the electric car market grows.",
+    "content": "The company pointed to factory upgrades and price changes as reasons for the lower numbers.",
+    "url": "https://example.com/stocki-sample/tesla-deliveries",
+    "company": "Tesla",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Amazon stock climbs as cloud and advertising units grow",
+    "description": "Amazon's cloud computing and advertising businesses both grew faster than its online store, improving overall profitability.",
+    "content": "Analysts noted that these higher-margin segments now generate a large share of the company's operating income.",
+    "url": "https://example.com/stocki-sample/amazon-cloud-retail",
+    "company": "Amazon",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Alphabet shares steady as Google adds AI features to search",
+    "description": "Google's parent company Alphabet is adding more AI-generated answers to its search engine while trying to protect advertising revenue.",
+    "content": "Investors are watching whether the new features change how often users click on ads.",
+    "url": "https://example.com/stocki-sample/alphabet-search-ai",
+    "company": "Alphabet (Google)",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Meta stock gains on strong advertising revenue",
+    "description": "Meta Platforms reported higher advertising revenue across Facebook and Instagram, beating analyst expectations.",
+    "content": "The company also said it will keep investing heavily in AI and virtual reality, which some investors see as a risk.",
+    "url": "https://example.com/stocki-sample/meta-ad-revenue",
+    "company": "Meta",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "AMD shares rise as data center chip sales grow",
+    "description": "AMD reported strong growth in its data center segment, as more customers choose its processors for servers and AI workloads.",
+    "content": "The company is trying to win market share from larger competitors in the AI chip market.",
+    "url": "https://example.com/stocki-sample/amd-data-center",
+    "company": "AMD",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Intel stock under pressure as restructuring continues",
+    "description": "Intel announced further cost cuts as part of its plan to return to growth and catch up with competitors in chip manufacturing.",
+    "content": "Analysts said the turnaround could take several years, and the stock may remain volatile in the meantime.",
+    "url": "https://example.com/stocki-sample/intel-restructuring",
+    "company": "Intel",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Rivian shares jump after production target is confirmed",
+    "description": "Rivian confirmed its yearly production target for electric trucks and vans, easing investor concerns about manufacturing problems.",
+    "content": "The company still loses money on each vehicle, so investors are watching its path to profitability.",
+    "url": "https://example.com/stocki-sample/rivian-production",
+    "company": "Rivian",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Apple shares rise 3.5% after quarterly revenue beats forecasts",
+    "description": "Apple reported quarterly revenue of $94.9 billion, up 6% from a year earlier, while services revenue reached a record $24.2 billion.",
+    "content": "The company also announced a $90 billion share buyback program.",
+    "url": "https://example.com/stocki-eval/apple-revenue-numbers",
+    "company": "Apple",
+    "expectedSentiment": ""
+  },
+  {
+    "title": "Tesla cuts prices by 10% in Europe as demand slows",
+    "description": "Tesla lowered prices of its Model 3 and Model Y by about 10% in several European markets after registrations fell 12% in the last quarter.",
+    "content": "Analysts estimate the cuts could reduce gross margin by up to 2 percentage points.",
+    "url": "https://example.com/stocki-eval/tesla-price-cuts",
+    "company": "Tesla",
+    "expectedSentiment": ""
+  }
+]

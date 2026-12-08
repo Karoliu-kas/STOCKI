@@ -11,12 +11,13 @@ internal sealed class GeminiClient(HttpClient httpClient, IOptions<GeminiOptions
     private const string JsonMimeType = "application/json";
 
     private readonly string _requestUri = $"models/{options.Value.Model}:generateContent";
+    private readonly double _temperature = options.Value.Temperature;
 
     public async Task<string> GenerateJsonAsync(string prompt, CancellationToken cancellationToken = default)
     {
         var request = new GeminiRequest(
             Contents: [new GeminiContent([new GeminiPart(prompt)])],
-            GenerationConfig: new GeminiGenerationConfig(JsonMimeType));
+            GenerationConfig: new GeminiGenerationConfig(JsonMimeType, AnalysisResponseSchema.Instance, _temperature));
 
         using var response = await SendAsync(request, cancellationToken);
 

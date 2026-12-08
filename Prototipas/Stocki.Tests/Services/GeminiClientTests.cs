@@ -40,6 +40,29 @@ public sealed class GeminiClientTests
         Assert.Contains("\"responseMimeType\":\"application/json\"", handler.LastRequestBody);
     }
 
+    [Fact]
+    public async Task GenerateJsonAsync_SendsResponseSchemaAndTemperature()
+    {
+        var handler = FakeHttpMessageHandler.RespondingWith(
+            HttpStatusCode.OK, """{"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}""");
+
+        await CreateClient(handler).GenerateJsonAsync("Analyze this");
+
+        using var body = System.Text.Json.JsonDocument.Parse(handler.LastRequestBody!);
+        var config = body.RootElement.GetProperty("generationConfig");
+        var schema = config.GetProperty("responseSchema");
+
+        Assert.Equal(0, config.GetProperty("temperature").GetDouble());
+        Assert.Equal("OBJECT", schema.GetProperty("type").GetString());
+        Assert.Equal(
+            ["summary", "sentiment", "importance"],
+            schema.GetProperty("required").EnumerateArray().Select(field => field.GetString()));
+        Assert.Equal(
+            ["Negative", "Neutral", "Positive"],
+            schema.GetProperty("properties").GetProperty("sentiment").GetProperty("enum").EnumerateArray().Select(value => value.GetString()));
+        Assert.Equal("INTEGER", schema.GetProperty("properties").GetProperty("importance").GetProperty("type").GetString());
+    }
+
     [Theory]
     [InlineData(HttpStatusCode.InternalServerError, "")]
     [InlineData(HttpStatusCode.TooManyRequests, "")]

@@ -60,7 +60,10 @@ public static class DependencyInjection
         });
     }
 
-    private static void AddGemini(this IServiceCollection services, IConfiguration configuration)
+    /// <summary>
+    /// Registruoja tik Gemini klientą (ILanguageModelClient). Naudojama ir Stocki.Evaluation programoje.
+    /// </summary>
+    public static IServiceCollection AddGemini(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<GeminiOptions>()
             .Bind(configuration.GetSection(GeminiOptions.SectionName))
@@ -75,5 +78,7 @@ public static class DependencyInjection
             client.Timeout = options.Timeout;
             client.DefaultRequestHeaders.Add("x-goog-api-key", options.ApiKey);
         });
+
+        return services;
     }
 }
