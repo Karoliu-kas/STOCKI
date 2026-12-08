@@ -450,3 +450,13 @@ ul {
     margin: 8px 0 0;
     font-size: 0.9rem;
 }
+
+/* ---------- Naujienų juosta ---------- */
+
+.feed {
+    margin-top: 32px;
+}
+
+.feed h2 {
+    margin: 0 0 4px;
+}

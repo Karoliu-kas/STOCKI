@@ -1,4 +1,5 @@
 import { apiRequest } from './api.js';
+import { createArticleCard } from './articles.js';
 import { createElement, showMessage, hideMessage } from './dom.js';
 import { initHeader, isAdmin } from './layout.js';
 
@@ -8,12 +9,16 @@ const pageMessage = document.getElementById('page-message');
 const addDialog = document.getElementById('add-dialog');
 const availableList = document.getElementById('available-list');
 const openAddDialogButton = document.getElementById('open-add-dialog');
+const feedList = document.getElementById('feed-list');
+const feedEmpty = document.getElementById('feed-empty');
 const settingsForm = document.getElementById('settings-form');
 const minImportanceInput = document.getElementById('min-importance');
 const settingsSubmit = document.getElementById('settings-submit');
 const settingsMessage = document.getElementById('settings-message');
 
 let currentUser = null;
+
+// ---------- Sekamos įmonės ----------
 
 async function loadCompanies() {
     try {
@@ -80,11 +85,40 @@ function createAvailableItem(company) {
 async function changeFollow(companyId, method) {
     try {
         await apiRequest(`companies/${companyId}/follow`, { method });
-        await loadCompanies();
+        await Promise.all([loadCompanies(), loadFeed()]);
     } catch (error) {
         showMessage(pageMessage, error.message, 'error');
     }
 }
+
+// ---------- Naujienų juosta ----------
+
+async function loadFeed() {
+    try {
+        const articles = await apiRequest('feed');
+        const options = { showCompany: true, onDelete: isAdmin(currentUser) ? deleteArticle : undefined };
+
+        feedList.replaceChildren(...articles.map(article => createArticleCard(article, options)));
+        feedEmpty.hidden = articles.length > 0;
+    } catch (error) {
+        showMessage(pageMessage, error.message, 'error');
+    }
+}
+
+async function deleteArticle(article) {
+    if (!window.confirm(`Ištrinti naujieną „${article.title}“?`)) {
+        return;
+    }
+
+    try {
+        await apiRequest(`articles/${article.id}`, { method: 'DELETE' });
+        await loadFeed();
+    } catch (error) {
+        showMessage(pageMessage, error.message, 'error');
+    }
+}
+
+// ---------- Organizacijos nustatymai ----------
 
 async function loadSettings() {
     try {
@@ -107,6 +141,9 @@ async function saveSettings(event) {
             body: { minImportanceScore: Number.isInteger(value) ? value : 0 }
         });
         showMessage(settingsMessage, 'Nustatymas išsaugotas.', 'success');
+
+        // Juosta perkraunama, kad iš karto būtų matyti nustatymo poveikis
+        await loadFeed();
     } catch (error) {
         showMessage(settingsMessage, error.message, 'error');
     }
@@ -119,10 +156,11 @@ settingsForm.addEventListener('submit', saveSettings);
 currentUser = await initHeader();
 
 if (currentUser) {
+    // Mygtukai slepiami tik patogumui – teises vis tiek tikrina serveris
     const admin = isAdmin(currentUser);
     openAddDialogButton.hidden = !admin;
     settingsSubmit.hidden = !admin;
     minImportanceInput.disabled = !admin;
 
-    await Promise.all([loadCompanies(), loadSettings()]);
+    await Promise.all([loadCompanies(), loadSettings(), loadFeed()]);
 }
