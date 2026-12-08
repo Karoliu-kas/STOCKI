@@ -9,10 +9,15 @@ internal sealed record GeminiRequest(List<GeminiContent> Contents, GeminiGenerat
 
 /// <param name="ResponseSchema">JSON schema, kurios modelis privalo laikytis (struktūrizuotas atsakymas).</param>
 /// <param name="Temperature">0 – kuo mažiau atsitiktinumo, tas pats straipsnis analizuojamas vienodai.</param>
+/// <param name="ThinkingConfig">Nenurodžius (null) naudojamas modelio numatytasis lygis.</param>
 internal sealed record GeminiGenerationConfig(
     string ResponseMimeType,
     GeminiSchema ResponseSchema,
-    double Temperature);
+    double Temperature,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] GeminiThinkingConfig? ThinkingConfig = null);
+
+/// <param name="ThinkingLevel">Gemini 3 "mąstymo" lygis (minimal, low, medium, high). Žemesnis – greitesnis atsakymas.</param>
+internal sealed record GeminiThinkingConfig(string ThinkingLevel);
 
 /// <summary>
 /// Gemini schemos (OpenAPI poaibio) objektas: https://ai.google.dev/api/caching#Schema

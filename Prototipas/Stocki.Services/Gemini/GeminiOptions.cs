@@ -21,5 +21,12 @@ public sealed class GeminiOptions
     [Range(0.0, 2.0)]
     public double Temperature { get; set; }
 
+    /// <summary>
+    /// Gemini 3 modelių "mąstymo" lygis (minimal, low, medium, high). Numatytasis modelio lygis kartais viršydavo
+    /// 30 s laukimo ribą; "minimal" atsakymą grąžina per ~1 s,
+    /// o santraukai pakanka. Tuščia reikšmė – parametras nesiunčiamas (pvz. Gemini 2.5 modeliams).
+    /// </summary>
+    public string? ThinkingLevel { get; set; } = "minimal";
+
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);
 }

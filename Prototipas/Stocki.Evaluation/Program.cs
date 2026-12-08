@@ -50,7 +50,16 @@ catch (OptionsValidationException ex)
     return 1;
 }
 
-var allArticles = await ReadArticlesAsync(articlesPath);
+IReadOnlyList<EvaluationArticle> allArticles;
+try
+{
+    allArticles = await ReadArticlesAsync(articlesPath);
+}
+catch (JsonException ex)
+{
+    Console.Error.WriteLine($"Failas {articlesPath} nėra tinkamas JSON: {ex.Message}");
+    return 1;
+}
 var selected = SelectArticlesWithExpectedSentiment(allArticles);
 
 if (selected.Count == 0)

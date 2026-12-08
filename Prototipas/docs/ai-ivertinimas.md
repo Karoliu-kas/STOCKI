@@ -18,6 +18,7 @@ Modelio atsakymas **lemia rezultatą**, kurį mato naudotojas:
 | 2 | JSON struktūros tikrinimas (antra apsauga) | `Stocki.Core/Analysis/AnalysisResponseParser.cs` | Atsakymas atmetamas, bandoma iš naujo |
 | 3 | Haliucinacijų filtras: kiekvienas santraukos skaičius turi būti straipsnio tekste (Title + Description + Content) | `Stocki.Core/Analysis/SummaryNumberChecker.cs` | Atsakymas atmetamas, bandoma iš naujo |
 | 4 | Iki `Analysis:MaxAttempts` (3) bandymų | `Stocki.Core/Analysis/NewsAnalyzer.cs` | Po 3 nesėkmių naujiena neišsaugoma, naudotojui: „Šiuo metu nepavyko automatiškai apdoroti aktualios naujienos.“ |
+| 5 | `thinkingLevel = "minimal"` ir 30 s laukimo riba | `GeminiOptions.ThinkingLevel`, `GeminiOptions.Timeout` | Su numatytuoju Gemini 3 mąstymo lygiu dalis užklausų viršydavo 30 s (matuota kuriant: 2–3 iš 6); su „minimal“ atsakymas per ~1 s |
 
 Filtro pavyzdžiai (testai `SummaryNumberCheckerTests`): straipsnyje „3.5%“, santraukoje „3,5 %“ – priimama;
 straipsnyje „1,200“, santraukoje „1 200“ – priimama; santraukoje „15 %“, kai straipsnyje 15 nėra – **atmetama**.

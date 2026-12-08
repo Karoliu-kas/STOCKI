@@ -61,6 +61,20 @@ public sealed class GeminiClientTests
             ["Negative", "Neutral", "Positive"],
             schema.GetProperty("properties").GetProperty("sentiment").GetProperty("enum").EnumerateArray().Select(value => value.GetString()));
         Assert.Equal("INTEGER", schema.GetProperty("properties").GetProperty("importance").GetProperty("type").GetString());
+        Assert.Equal("minimal", config.GetProperty("thinkingConfig").GetProperty("thinkingLevel").GetString());
+    }
+
+    [Fact]
+    public async Task GenerateJsonAsync_EmptyThinkingLevel_DoesNotSendThinkingConfig()
+    {
+        var handler = FakeHttpMessageHandler.RespondingWith(
+            HttpStatusCode.OK, """{"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}""");
+        var options = new GeminiOptions { ApiKey = "test-key", Model = "test-model", ThinkingLevel = "" };
+        var client = new GeminiClient(handler.CreateClient(BaseUrl), Options.Create(options));
+
+        await client.GenerateJsonAsync("Analyze this");
+
+        Assert.DoesNotContain("thinkingConfig", handler.LastRequestBody);
     }
 
     [Theory]
