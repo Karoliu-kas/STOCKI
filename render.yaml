@@ -1,0 +1,36 @@
+# Render Blueprint – pakartojamas Stocki diegimas debesyje (žr. Prototipas/README.md, skyrius "Diegimas debesyje").
+# Render pagal šį failą sukuria Docker paslaugą iš to paties Dockerfile, kaip ir vietinis docker compose.
+services:
+  - type: web
+    name: stocki
+    runtime: docker
+    dockerfilePath: ./Prototipas/Dockerfile
+    dockerContext: ./Prototipas
+    # Persistent disk veikia tik mokamuose planuose (Starter ar didesniame)
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      # Slapti raktai įvedami Render skydelyje kuriant paslaugą (į git nepatenka)
+      - key: Gemini__ApiKey
+        sync: false
+      - key: NewsApi__ApiKey
+        sync: false
+      - key: NewsApi__UseSampleData
+        value: "false"
+      - key: Gemini__Model
+        value: gemini-3-flash-preview
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "8080"
+      - key: ConnectionStrings__Stocki
+        value: Data Source=/app/data/stocki.db
+      - key: DataProtection__KeysPath
+        value: /app/data/keys
+      # HTTPS užbaigia Render, programa už jo gauna HTTP
+      - key: UseHttpsRedirection
+        value: "false"
+    # SQLite failas ir Data Protection raktai turi būti diske, kitaip dingtų po kiekvieno diegimo
+    disk:
+      name: stocki-data
+      mountPath: /app/data
+      sizeGB: 1
