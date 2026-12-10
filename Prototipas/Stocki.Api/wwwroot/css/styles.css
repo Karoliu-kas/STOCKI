@@ -219,12 +219,6 @@ ul {
     font-size: 1.5rem;
 }
 
-.auth-card__switch {
-    margin: 20px 0 0;
-    text-align: center;
-    color: var(--color-muted);
-}
-
 .form {
     display: grid;
     gap: 16px;
@@ -425,11 +419,6 @@ ul {
 
 .settings__field input {
     width: 120px;
-}
-
-.settings__hint {
-    margin: 8px 0 0;
-    font-size: 0.9rem;
 }
 
 .feed {
