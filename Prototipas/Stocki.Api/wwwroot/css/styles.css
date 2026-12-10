@@ -403,22 +403,55 @@ ul {
 }
 
 .settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
     margin-bottom: 24px;
+    padding: 18px 24px;
 }
 
 .settings h2 {
-    margin: 0 0 12px;
+    margin: 0;
     font-size: 1.1rem;
 }
 
 .settings__form {
     display: flex;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
 }
 
+.settings__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
 .settings__field input {
-    width: 120px;
+    width: 72px;
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.settings__field input:disabled {
+    background: var(--color-background);
+    cursor: not-allowed;
+}
+
+.settings__form .button {
+    padding: 8px 18px;
+}
+
+.settings .message {
+    flex-basis: 100%;
+    margin: 0;
 }
 
 .feed {
