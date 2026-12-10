@@ -6,9 +6,6 @@ using Stocki.Core.Interfaces;
 
 namespace Stocki.Api.Controllers;
 
-/// <summary>
-/// Įmonių katalogas ir organizacijos sekamos įmonės.
-/// </summary>
 [ApiController]
 [Authorize]
 [Route("api/companies")]

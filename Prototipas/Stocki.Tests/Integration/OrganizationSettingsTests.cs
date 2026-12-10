@@ -5,9 +5,6 @@ using Stocki.Services.Data;
 
 namespace Stocki.Tests.Integration;
 
-/// <summary>
-/// Kliento nustatymas MinImportanceScore: keičia tik Admin, reikšmė tikrinama, poveikis – tik savai organizacijai.
-/// </summary>
 public sealed class OrganizationSettingsTests : IDisposable
 {
     private const int AppleId = 1;
@@ -54,7 +51,6 @@ public sealed class OrganizationSettingsTests : IDisposable
     [Fact]
     public async Task UpdateSettings_ThresholdChangedForA_AGetsFewerArticlesAndBUnchanged()
     {
-        // Tie patys duomenys abiem organizacijoms: svarba 2, 5 ir 8
         foreach (var importance in new[] { 2, 5, 8 })
         {
             await _factory.AddArticleAsync(SeedData.VuOrganizationId, AppleId, $"https://news.com/a/{importance}", importance);

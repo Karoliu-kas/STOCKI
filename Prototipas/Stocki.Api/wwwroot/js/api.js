@@ -7,10 +7,6 @@ export class ApiError extends Error {
     }
 }
 
-/**
- * Siunčia užklausą į serverio API ir grąžina atsakymo JSON.
- * Jei sesija pasibaigė (401), vartotojas nukreipiamas į prisijungimo puslapį.
- */
 export async function apiRequest(path, { method = 'GET', body } = {}) {
     const response = await fetch(`/api/${path}`, {
         method,

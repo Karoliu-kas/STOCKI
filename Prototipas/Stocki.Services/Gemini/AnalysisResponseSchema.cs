@@ -3,11 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.Gemini;
 
-/// <summary>
-/// Naujienos analizės atsakymo schema, siunčiama Gemini kaip responseSchema.
-/// Privalomi laukai: summary (tekstas), sentiment (Positive/Neutral/Negative), importance (sveikasis skaičius).
-/// Tai pirma apsauga; AnalysisResponseParser (Core) vis tiek tikrina atsakymą – antra apsauga.
-/// </summary>
 internal static class AnalysisResponseSchema
 {
     public static readonly GeminiSchema Instance = new(

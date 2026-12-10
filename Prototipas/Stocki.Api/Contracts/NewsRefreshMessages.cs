@@ -2,9 +2,6 @@ using Stocki.Core.News;
 
 namespace Stocki.Api.Contracts;
 
-/// <summary>
-/// Sisteminiai pranešimai vartotojui pagal naujienų atnaujinimo rezultatą.
-/// </summary>
 public static class NewsRefreshMessages
 {
     public static string For(NewsRefreshResult result) => result.Status switch

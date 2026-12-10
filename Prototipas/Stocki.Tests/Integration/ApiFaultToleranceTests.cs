@@ -9,9 +9,6 @@ using Stocki.Tests.Fakes;
 
 namespace Stocki.Tests.Integration;
 
-/// <summary>
-/// Visas kelias per HTTP API, kai išoriniai servisai (pakeisti fake'ais) veikia arba neveikia.
-/// </summary>
 public sealed class ApiFaultToleranceTests : IDisposable
 {
     private const int AppleId = 1;

@@ -14,7 +14,6 @@ public sealed record ArticleResponse(
     Sentiment Sentiment,
     int ImportanceScore)
 {
-    // CompanyName užpildomas, kai saugykla įkelia įmonę (naujienų juostoje ir pagal ID)
     public static ArticleResponse From(Article article) =>
         new(
             article.Id,

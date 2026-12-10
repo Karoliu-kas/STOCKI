@@ -6,12 +6,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.Analysis;
 
-/// <summary>
-/// Siunčia naujieną AI modeliui ir kartoja bandymą, kol gaunamas teisingas atsakymas
-/// arba išnaudojamas bandymų limitas. Atsakymas atmetamas, jei:
-/// 1) jis nėra JSON su visais privalomais laukais (AnalysisResponseParser);
-/// 2) santraukoje yra skaičių, kurių nėra straipsnyje (SummaryNumberChecker – haliucinacijų filtras).
-/// </summary>
 public sealed class NewsAnalyzer(
     ILanguageModelClient languageModel,
     IOptions<AnalysisOptions> options,

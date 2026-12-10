@@ -1,7 +1,6 @@
 import { apiRequest } from './api.js';
 import { showMessage, hideMessage } from './dom.js';
 
-// Vieša registracija išjungta: vartotojai sukurti kartu su organizacijomis (žr. README)
 const form = document.getElementById('auth-form');
 const submitButton = document.getElementById('submit-button');
 const errorMessage = document.getElementById('error-message');
@@ -29,7 +28,6 @@ async function redirectIfLoggedIn() {
         await apiRequest('auth/me');
         window.location.href = '/dashboard.html';
     } catch {
-        // Vartotojas neprisijungęs – lieka prisijungimo puslapyje
     }
 }
 

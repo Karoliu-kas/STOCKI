@@ -56,13 +56,10 @@ public static class DependencyInjection
             client.BaseAddress = new Uri(options.BaseUrl);
             client.Timeout = options.Timeout;
             client.DefaultRequestHeaders.Add("X-Api-Key", options.ApiKey);
-            client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent); // NewsAPI atmeta užklausas be User-Agent
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
         });
     }
 
-    /// <summary>
-    /// Registruoja tik Gemini klientą (ILanguageModelClient). Naudojama ir Stocki.Evaluation programoje.
-    /// </summary>
     public static IServiceCollection AddGemini(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<GeminiOptions>()

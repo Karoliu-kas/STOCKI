@@ -23,10 +23,6 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    /// <summary>
-    /// Data Protection raktais šifruojamas ir pasirašomas prisijungimo slapukas. Raktai saugomi faile
-    /// (konteineryje – docker volume), todėl po perkrovimo ar kitame serverio procese slapukas vis tiek galioja.
-    /// </summary>
     public static IServiceCollection AddStockiDataProtection(this IServiceCollection services, IConfiguration configuration)
     {
         var dataProtection = services.AddDataProtection().SetApplicationName("Stocki");
@@ -52,7 +48,6 @@ public static class ServiceCollectionExtensions
                 options.ExpireTimeSpan = TimeSpan.FromDays(7);
                 options.SlidingExpiration = true;
 
-                // API turi grąžinti 401/403, o ne nukreipti į prisijungimo puslapį
                 options.Events.OnRedirectToLogin = context =>
                 {
                     context.Response.StatusCode = StatusCodes.Status401Unauthorized;

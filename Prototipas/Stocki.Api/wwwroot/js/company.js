@@ -45,7 +45,6 @@ function renderCompany(company) {
     companyTicker.textContent = company.ticker;
     document.title = `${company.name} – Stocki`;
 
-    // Atnaujinti gali tik administratorius ir tik organizacijos sekamą įmonę (tą patį tikrina serveris)
     refreshButton.hidden = !(isAdmin(currentUser) && company.isFollowed);
 
     competitorList.replaceChildren(...company.competitors.map(createCompetitorItem));

@@ -2,9 +2,6 @@ using Stocki.Core.Interfaces;
 
 namespace Stocki.Tests.Fakes;
 
-/// <summary>
-/// Grąžina iš anksto nurodytus atsakymus iš eilės. Paskutinis atsakymas kartojamas.
-/// </summary>
 internal sealed class FakeLanguageModelClient(params Func<string>[] responses) : ILanguageModelClient
 {
     public int CallCount { get; private set; }

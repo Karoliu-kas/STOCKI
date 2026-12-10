@@ -3,10 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Api.Extensions;
 
-/// <summary>
-/// Prisijungusio vartotojo duomenys imami TIK iš autentifikacijos slapuko (cookie) claims.
-/// Slapukas pasirašytas ir užšifruotas Data Protection raktais, todėl naršyklė jo pakeisti negali.
-/// </summary>
 public static class ClaimsPrincipalExtensions
 {
     public const string OrganizationIdClaim = "organization_id";
@@ -14,9 +10,6 @@ public static class ClaimsPrincipalExtensions
     public static int GetUserId(this ClaimsPrincipal principal) =>
         int.Parse(GetRequiredClaim(principal, ClaimTypes.NameIdentifier));
 
-    /// <summary>
-    /// Organizacija, kurios duomenis vartotojas gali matyti. NIEKADA neimama iš užklausos parametrų.
-    /// </summary>
     public static int GetOrganizationId(this ClaimsPrincipal principal) =>
         int.Parse(GetRequiredClaim(principal, OrganizationIdClaim));
 

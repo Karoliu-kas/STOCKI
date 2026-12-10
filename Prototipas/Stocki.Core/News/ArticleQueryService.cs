@@ -3,10 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.News;
 
-/// <summary>
-/// Naujienų skaitymas organizacijos kontekste. Čia pritaikomas kliento nustatymas MinImportanceScore:
-/// grąžinamos tik naujienos, kurių svarbos balas ne mažesnis už organizacijos slenkstį.
-/// </summary>
 public sealed class ArticleQueryService
 {
     public const int FeedSize = 50;

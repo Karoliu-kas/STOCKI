@@ -6,10 +6,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.News;
 
-/// <summary>
-/// Pagrindinis modulis: gauna naujas įmonės naujienas, jas atrenka, perduoda AI analizei ir išsaugo.
-/// Viskas vyksta vienos organizacijos kontekste: dublikatai ir cooldown tikrinami tik jos ribose.
-/// </summary>
 public sealed class NewsFeedService(
     INewsSource newsSource,
     INewsAnalyzer newsAnalyzer,
@@ -21,7 +17,6 @@ public sealed class NewsFeedService(
 {
     private readonly NewsFeedOptions _options = options.Value;
 
-    /// <param name="followedCompany">Organizacijos sekama įmonė (iš jos imama ir organizacija, ir įmonė).</param>
     public async Task<NewsRefreshResult> RefreshAsync(
         OrganizationCompany followedCompany,
         CancellationToken cancellationToken = default)
@@ -35,7 +30,6 @@ public sealed class NewsFeedService(
             return new NewsRefreshResult(NewsRefreshStatus.RecentlyRefreshed);
         }
 
-        // Prašoma tik naujienų, naujesnių už jau turimas. Dublikatai ties riba atmetami pagal URL.
         var publishedAfter = await articleRepository.GetLatestPublishedAtAsync(
             organizationId, company.Id, cancellationToken);
 
@@ -61,7 +55,6 @@ public sealed class NewsFeedService(
             await articleRepository.AddRangeAsync(newArticles, cancellationToken);
         }
 
-        // Jei kažko nepavyko apdoroti, laikas neatnaujinamas, kad vartotojas galėtų iš karto bandyti dar kartą
         if (failedCount == 0)
         {
             followedCompany.LastFetchedAt = now;
@@ -109,7 +102,6 @@ public sealed class NewsFeedService(
         var articles = new List<Article>();
         var failedCount = 0;
 
-        // Analizuojama po vieną, kad nebūtų viršytas AI serviso užklausų limitas
         foreach (var item in candidates)
         {
             var analysis = await newsAnalyzer.AnalyzeAsync(item, company.Name, cancellationToken);

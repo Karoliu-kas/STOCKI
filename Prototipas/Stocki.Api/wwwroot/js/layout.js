@@ -5,10 +5,6 @@ const ROLE_LABELS = {
     Viewer: 'skaitytojas'
 };
 
-/**
- * Užpildo puslapio antraštę (vartotojas, organizacija, rolė, atsijungimas) ir grąžina prisijungusį vartotoją.
- * Grąžina null ir nukreipia į prisijungimo puslapį, jei vartotojas neprisijungęs.
- */
 export async function initHeader() {
     let user;
 
@@ -25,9 +21,6 @@ export async function initHeader() {
     return user;
 }
 
-/**
- * Ar vartotojui rodyti keitimo mygtukus. Tai tik patogumas – teises vis tiek tikrina serveris.
- */
 export function isAdmin(user) {
     return user?.role === 'Admin';
 }

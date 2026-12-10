@@ -6,10 +6,6 @@ using Stocki.Core.Interfaces;
 
 namespace Stocki.Api.Controllers;
 
-/// <summary>
-/// Prisijungusio vartotojo organizacijos nustatymai. Organizacija imama iš slapuko,
-/// todėl kitos organizacijos nustatymų nei perskaityti, nei pakeisti neįmanoma.
-/// </summary>
 [ApiController]
 [Authorize]
 [Route("api/organization/settings")]

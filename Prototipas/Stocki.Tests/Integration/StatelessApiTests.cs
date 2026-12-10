@@ -6,10 +6,6 @@ using Stocki.Services.Data;
 
 namespace Stocki.Tests.Integration;
 
-/// <summary>
-/// Įrodo, kad API nelaiko naudotojo būsenos proceso atmintyje: slapukas, gautas iš vieno serverio proceso,
-/// galioja visai naujam procesui, jei šis naudoja tą pačią DB ir tuos pačius Data Protection raktus.
-/// </summary>
 public sealed class StatelessApiTests : IDisposable
 {
     private const string CookieName = "Stocki.Auth";
@@ -23,7 +19,7 @@ public sealed class StatelessApiTests : IDisposable
         using (var firstInstance = new StockiApiFactory(_sharedDirectory))
         {
             cookie = await LoginAndGetCookieAsync(firstInstance, SeedData.KaunasViewer);
-        } // pirmasis "serveris" sustabdytas – jo atmintis dingo
+        }
 
         using var secondInstance = new StockiApiFactory(_sharedDirectory);
         var client = secondInstance.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
@@ -40,7 +36,6 @@ public sealed class StatelessApiTests : IDisposable
     [Fact]
     public async Task AuthCookie_OnInstanceWithDifferentKeys_IsRejected()
     {
-        // Kontrolinis atvejis: be bendrų raktų slapuko iššifruoti neįmanoma, todėl 401
         string cookie;
         using (var firstInstance = new StockiApiFactory(_sharedDirectory))
         {
@@ -61,7 +56,6 @@ public sealed class StatelessApiTests : IDisposable
         var response = await client.PostAsJsonAsync("/api/auth/login", new { username, password = SeedData.DemoPassword });
         response.EnsureSuccessStatusCode();
 
-        // "Stocki.Auth=<užšifruoti claims>; path=/; ..." -> paliekama tik "Stocki.Auth=<...>"
         var setCookie = response.Headers.GetValues("Set-Cookie").Single(value => value.StartsWith(CookieName + "="));
         return setCookie.Split(';')[0];
     }

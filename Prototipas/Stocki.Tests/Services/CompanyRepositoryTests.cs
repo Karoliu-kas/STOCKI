@@ -2,9 +2,6 @@ using Stocki.Services.Data.Repositories;
 
 namespace Stocki.Tests.Services;
 
-/// <summary>
-/// Testai su tikra SQLite duomenų baze atmintyje (be failo).
-/// </summary>
 public sealed class CompanyRepositoryTests : IDisposable
 {
     private const int NvidiaId = 3;

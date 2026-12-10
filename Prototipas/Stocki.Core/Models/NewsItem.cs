@@ -1,8 +1,5 @@
 namespace Stocki.Core.Models;
 
-/// <summary>
-/// Naujiena, gauta iš išorinio šaltinio, dar neišanalizuota ir neišsaugota.
-/// </summary>
 public sealed record NewsItem(
     string Title,
     string? Description,

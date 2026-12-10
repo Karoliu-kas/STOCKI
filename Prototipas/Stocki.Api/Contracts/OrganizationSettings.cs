@@ -5,9 +5,6 @@ namespace Stocki.Api.Contracts;
 
 public sealed record OrganizationSettingsResponse(string OrganizationName, int MinImportanceScore);
 
-/// <summary>
-/// Validacija vyksta automatiškai ([ApiController]): netinkama reikšmė grąžina 400 su šiuo pranešimu.
-/// </summary>
 public sealed record UpdateOrganizationSettingsRequest(
     [Range(
         NewsAnalysis.MinImportanceScore,

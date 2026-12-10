@@ -2,14 +2,8 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.Data;
 
-/// <summary>
-/// Pavyzdiniai demonstracijos duomenys: 2 organizacijos, kiekvienoje Admin ir Viewer vartotojas.
-/// Slaptažodžių maišos (hash) sugeneruotos iš anksto su ASP.NET Identity PasswordHasher,
-/// todėl prisijungimas veikia iš karto, o migracija visada vienoda.
-/// </summary>
 public static class SeedData
 {
-    // Visų demonstracinių vartotojų slaptažodis (nurodytas ir README)
     public const string DemoPassword = "Stocki2026!";
 
     public const int VuOrganizationId = 1;
@@ -20,7 +14,6 @@ public static class SeedData
     public const string KaunasAdmin = "kaunas-admin";
     public const string KaunasViewer = "kaunas-viewer";
 
-    // Įmonių ID iš CompanyConfiguration
     private const int Apple = 1;
     private const int Microsoft = 2;
     private const int Nvidia = 3;
@@ -45,8 +38,6 @@ public static class SeedData
             "AQAAAAIAAYagAAAAEMq6SABczMqk5RqeU/hwfTIPAvZ4s4ZNTh+ZqoGN8jrJjMtUjeBV5nQYZo1HcVMI1A==")
     ];
 
-    // Abi organizacijos seka Apple (patogu parodyti, kad naujienos vis tiek atskiros),
-    // kitos sekamos įmonės skiriasi
     public static readonly OrganizationCompany[] FollowedCompanies =
     [
         new() { OrganizationId = VuOrganizationId, CompanyId = Apple },

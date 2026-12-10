@@ -11,9 +11,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Api.Controllers;
 
-/// <summary>
-/// Prisijungimas. Vieša registracija išjungta – vartotojai priklauso iš anksto sukurtoms organizacijoms.
-/// </summary>
 [ApiController]
 [Route("api/auth")]
 public sealed class AuthController : ControllerBase
@@ -49,9 +46,6 @@ public sealed class AuthController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>
-    /// Prisijungusio vartotojo informacija: frontas pagal rolę slepia Admin mygtukus.
-    /// </summary>
     [Authorize]
     [HttpGet("me")]
     public async Task<ActionResult<UserResponse>> Me(CancellationToken cancellationToken)
@@ -67,8 +61,6 @@ public sealed class AuthController : ControllerBase
             organization?.Name ?? string.Empty);
     }
 
-    // Organizacija ir rolė įrašomos į slapuką prisijungimo metu. Vėliau serveris jas ima iš čia,
-    // todėl nereikia jokios sesijos serverio atmintyje.
     private Task SignInAsync(User user)
     {
         Claim[] claims =

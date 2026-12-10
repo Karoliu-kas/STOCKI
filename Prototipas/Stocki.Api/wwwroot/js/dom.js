@@ -1,7 +1,3 @@
-/**
- * Sukuria HTML elementą. Tekstas visada nustatomas per textContent,
- * todėl iš išorės gautas turinys negali įterpti HTML (apsauga nuo XSS).
- */
 export function createElement(tag, { className, text, attributes = {} } = {}, children = []) {
     const element = document.createElement(tag);
 

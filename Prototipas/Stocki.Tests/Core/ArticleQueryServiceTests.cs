@@ -21,7 +21,6 @@ public sealed class ArticleQueryServiceTests
         _organizationRepository.Organizations.Add(new Organization { Id = OrganizationA, MinImportanceScore = 1 });
         _organizationRepository.Organizations.Add(new Organization { Id = OrganizationB, MinImportanceScore = 1 });
 
-        // Abiem organizacijoms – tie patys duomenys: naujienos su svarba 2, 5 ir 8
         var nextId = 1;
         foreach (var organizationId in new[] { OrganizationA, OrganizationB })
         {
@@ -63,7 +62,6 @@ public sealed class ArticleQueryServiceTests
     [Fact]
     public async Task GetFeedAsync_ThresholdEqualToScore_IncludesArticle()
     {
-        // Ribinis atvejis: svarba lygi slenksčiui – naujiena rodoma (>=)
         await _organizationRepository.UpdateMinImportanceScoreAsync(OrganizationA, 8);
 
         var feed = await _service.GetFeedAsync(OrganizationA);

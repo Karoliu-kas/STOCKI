@@ -46,8 +46,6 @@ ul {
     padding: 0;
 }
 
-/* ---------- Bendri elementai ---------- */
-
 .container {
     max-width: 880px;
     margin: 0 auto;
@@ -91,8 +89,6 @@ ul {
     margin-bottom: 12px;
     text-decoration: none;
 }
-
-/* ---------- Mygtukai ---------- */
 
 .button {
     padding: 9px 16px;
@@ -139,8 +135,6 @@ ul {
     cursor: pointer;
 }
 
-/* ---------- Pranešimai ---------- */
-
 .message {
     display: flex;
     align-items: center;
@@ -183,8 +177,6 @@ ul {
     }
 }
 
-/* ---------- Antraštė ---------- */
-
 .header {
     display: flex;
     align-items: center;
@@ -208,8 +200,6 @@ ul {
     gap: 12px;
     margin-bottom: 20px;
 }
-
-/* ---------- Prisijungimas ---------- */
 
 .auth-page {
     display: grid;
@@ -258,8 +248,6 @@ ul {
     outline: 2px solid var(--color-primary);
     outline-offset: -1px;
 }
-
-/* ---------- Akcijų sąrašas ---------- */
 
 .company-grid {
     display: grid;
@@ -314,8 +302,6 @@ ul {
     border-bottom: 1px solid var(--color-border);
 }
 
-/* ---------- Konkurentai ---------- */
-
 .competitors {
     display: flex;
     flex-wrap: wrap;
@@ -356,8 +342,6 @@ ul {
 .competitor .link-button {
     font-size: 0.85rem;
 }
-
-/* ---------- Naujienos ---------- */
 
 .article-list {
     display: grid;
@@ -415,7 +399,6 @@ ul {
     color: var(--color-negative);
 }
 
-/* hidden atributas turi slėpti elementą net jei jo klasė nustato display */
 [hidden] {
     display: none !important;
 }
@@ -424,8 +407,6 @@ ul {
     margin-left: auto;
     color: #b42318;
 }
-
-/* ---------- Organizacijos nustatymai ---------- */
 
 .settings {
     margin-bottom: 24px;
@@ -450,8 +431,6 @@ ul {
     margin: 8px 0 0;
     font-size: 0.9rem;
 }
-
-/* ---------- Naujienų juosta ---------- */
 
 .feed {
     margin-top: 32px;

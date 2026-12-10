@@ -14,13 +14,13 @@ public sealed class SummaryNumberCheckerTests
         PublishedAt: DateTime.UtcNow);
 
     [Theory]
-    [InlineData("Apple akcijos pakilo 3,5 % po ketvirčio rezultatų.")]      // lietuviškas kablelis
-    [InlineData("Apple akcijos pakilo 3.5 %.")]                              // taškas
+    [InlineData("Apple akcijos pakilo 3,5 % po ketvirčio rezultatų.")]
+    [InlineData("Apple akcijos pakilo 3.5 %.")]
     [InlineData("Pajamos siekė 94,9 mlrd. JAV dolerių ir augo 6 %.")]
-    [InlineData("Paminėta 1 200 naujų parduotuvių.")]                         // tūkstančiai su tarpu
-    [InlineData("Paminėta 1200 naujų parduotuvių.")]                          // tūkstančiai be skyriklio
-    [InlineData("2026 m. pasirodys 3 nauji produktai, marža didesnė 20 %.")] // "three" -> 3
-    [InlineData("Trečiojo ketvirčio (3 ketv.) rezultatai buvo geri.")]        // "third" -> 3
+    [InlineData("Paminėta 1 200 naujų parduotuvių.")]
+    [InlineData("Paminėta 1200 naujų parduotuvių.")]
+    [InlineData("2026 m. pasirodys 3 nauji produktai, marža didesnė 20 %.")]
+    [InlineData("Trečiojo ketvirčio (3 ketv.) rezultatai buvo geri.")]
     [InlineData("Santrauka be jokių skaičių.")]
     public void FindUnsupportedNumbers_NumbersPresentInArticle_ReturnsEmpty(string summary)
     {

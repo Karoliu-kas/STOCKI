@@ -17,7 +17,6 @@ builder.Services.AddStockiInfrastructure(builder.Configuration);
 builder.Services.AddStockiDataProtection(builder.Configuration);
 builder.Services.AddCookieAuthentication();
 
-// /health tikrina, ar programa veikia ir pasiekia duomenų bazę (naudoja Docker healthcheck ir pasiekiamumo bandymas)
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 
 var app = builder.Build();
@@ -31,7 +30,6 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Konteineryje HTTPS nėra (TLS užbaigia debesies platforma arba jo nereikia vietoje), todėl išjungiama per konfigūraciją
 if (app.Configuration.GetValue("UseHttpsRedirection", defaultValue: true))
 {
     app.UseHttpsRedirection();
@@ -48,6 +46,5 @@ app.MapHealthChecks("/health").AllowAnonymous();
 
 app.Run();
 
-// Leidžia integraciniams testams paleisti programą per WebApplicationFactory<Program>
 public partial class Program;
 

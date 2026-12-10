@@ -68,7 +68,6 @@ internal sealed class CompanyRepository : ICompanyRepository
 
     public async Task UnfollowAsync(int organizationId, int companyId, CancellationToken cancellationToken = default)
     {
-        // Trinama tik šios organizacijos eilutė – kitų organizacijų sekimas nepaliečiamas
         await ForOrganization(organizationId)
             .Where(followed => followed.CompanyId == companyId)
             .ExecuteDeleteAsync(cancellationToken);
@@ -76,7 +75,6 @@ internal sealed class CompanyRepository : ICompanyRepository
 
     public async Task UpdateFollowedAsync(OrganizationCompany followedCompany, CancellationToken cancellationToken = default)
     {
-        // Atnaujinamas tik LastFetchedAt ir tik šios organizacijos eilutėje
         await ForOrganization(followedCompany.OrganizationId)
             .Where(followed => followed.CompanyId == followedCompany.CompanyId)
             .ExecuteUpdateAsync(

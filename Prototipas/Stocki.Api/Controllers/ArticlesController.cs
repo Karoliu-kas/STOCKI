@@ -7,10 +7,6 @@ using Stocki.Core.News;
 
 namespace Stocki.Api.Controllers;
 
-/// <summary>
-/// Organizacijos naujienos. Organizacijos ID visada imamas iš prisijungusio vartotojo (User.GetOrganizationId()),
-/// todėl pakeitus ID užklausoje kitos organizacijos įrašas nerandamas ir grąžinama 404.
-/// </summary>
 [ApiController]
 [Authorize]
 public sealed class ArticlesController : ControllerBase
@@ -36,7 +32,6 @@ public sealed class ArticlesController : ControllerBase
     public async Task<IReadOnlyList<ArticleResponse>> GetByCompany(int companyId, CancellationToken cancellationToken) =>
         await GetCompanyArticlesAsync(companyId, cancellationToken);
 
-    // Rolė tikrinama serveryje: Viewer gauna 403, net jei mygtukas fronte būtų parodytas
     [Authorize(Roles = AuthorizationRoles.Admin)]
     [HttpPost("api/companies/{companyId:int}/articles/refresh")]
     public async Task<ActionResult<NewsRefreshResponse>> Refresh(int companyId, CancellationToken cancellationToken)
@@ -60,7 +55,6 @@ public sealed class ArticlesController : ControllerBase
     {
         var article = await _articleRepository.GetByIdAsync(User.GetOrganizationId(), id, cancellationToken);
 
-        // 404, o ne 403: kitos organizacijos naudotojas net nesužino, kad toks įrašas egzistuoja
         return article is null ? NotFound() : ArticleResponse.From(article);
     }
 

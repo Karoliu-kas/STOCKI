@@ -5,16 +5,12 @@ using Stocki.Services.Data.Repositories;
 
 namespace Stocki.Tests.Services;
 
-/// <summary>
-/// Klientų (organizacijų) duomenų izoliacija saugyklos lygiu su tikra SQLite DB.
-/// A = „Investavimo klubas VU“, B = „Kauno investuotojai“. Abi seka Apple.
-/// </summary>
 public sealed class OrganizationIsolationRepositoryTests : IDisposable
 {
     private const int OrganizationA = SeedData.VuOrganizationId;
     private const int OrganizationB = SeedData.KaunasOrganizationId;
     private const int AppleId = 1;
-    private const int TeslaId = 4; // seka tik B
+    private const int TeslaId = 4;
 
     private readonly SqliteTestDatabase _database = new();
     private readonly ArticleRepository _articleRepository;
@@ -99,7 +95,6 @@ public sealed class OrganizationIsolationRepositoryTests : IDisposable
     [Fact]
     public async Task UnfollowAsync_CompanyFollowedByOtherOrganization_DoesNotChangeOtherOrganization()
     {
-        // A bando "nebesekti" B sekamų įmonių (net žinodama jų ID)
         await _companyRepository.UnfollowAsync(OrganizationA, TeslaId);
         await _companyRepository.UnfollowAsync(OrganizationA, AppleId);
 

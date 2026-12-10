@@ -1,8 +1,5 @@
 namespace Stocki.Services.SampleData;
 
-/// <summary>
-/// Išgalvotos naujienos demonstracijai. Jos neatspindi realių įvykių.
-/// </summary>
 internal static class SampleArticles
 {
     public static readonly IReadOnlyList<SampleArticle> All =

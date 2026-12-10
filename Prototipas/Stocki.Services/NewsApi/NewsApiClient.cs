@@ -94,7 +94,6 @@ internal sealed class NewsApiClient(HttpClient httpClient, IOptions<NewsApiOptio
         }
     }
 
-    // Grąžina null straipsniams, kuriuose trūksta privalomų duomenų arba kurie pašalinti iš šaltinio
     private static NewsItem? ToNewsItem(NewsApiArticle article)
     {
         if (string.IsNullOrWhiteSpace(article.Title)

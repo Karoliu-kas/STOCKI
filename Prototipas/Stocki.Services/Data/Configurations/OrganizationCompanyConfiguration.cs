@@ -10,7 +10,6 @@ internal sealed class OrganizationCompanyConfiguration : IEntityTypeConfiguratio
     {
         builder.ToTable("OrganizationCompanies");
 
-        // Organizacija tą pačią įmonę gali sekti tik vieną kartą
         builder.HasKey(followed => new { followed.OrganizationId, followed.CompanyId });
 
         builder.HasOne(followed => followed.Organization)

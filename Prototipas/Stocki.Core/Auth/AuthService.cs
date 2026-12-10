@@ -3,10 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.Auth;
 
-/// <summary>
-/// Prisijungimo tikrinimas. Vieša registracija išjungta: vartotojai sukuriami kartu su organizacijomis
-/// (seed duomenys), nes naujas vartotojas negali pats pasirinkti, kurios organizacijos duomenis matys.
-/// </summary>
 public sealed class AuthService
 {
     private readonly IUserRepository _userRepository;
@@ -18,9 +14,6 @@ public sealed class AuthService
         _passwordHasher = passwordHasher;
     }
 
-    /// <summary>
-    /// Grąžina vartotoją, jei vardas ir slaptažodis teisingi, kitaip – null.
-    /// </summary>
     public async Task<User?> AuthenticateAsync(string username, string password, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository.GetByUsernameAsync(username.Trim(), cancellationToken);

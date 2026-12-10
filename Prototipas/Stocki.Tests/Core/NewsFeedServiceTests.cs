@@ -197,7 +197,6 @@ public sealed class NewsFeedServiceTests
     [Fact]
     public async Task RefreshAsync_SameUrlSavedByOtherOrganization_IsAnalyzedForThisOrganization()
     {
-        // Dublikatų taisyklė galioja organizacijos ribose: B turima naujiena nekliudo A ją gauti
         _articleRepository.Articles.Add(new Article
         {
             OrganizationId = OtherOrganizationId, CompanyId = _apple.Id, Url = "https://news.com/apple", PublishedAt = Now.AddDays(-1)
@@ -214,7 +213,6 @@ public sealed class NewsFeedServiceTests
     [Fact]
     public async Task RefreshAsync_OtherOrganizationRefreshedRecently_DoesNotBlockThisOrganization()
     {
-        // Cooldown saugomas organizacijos ir įmonės ryšyje, todėl B atnaujinimas A neriboja
         var otherFollowed = new OrganizationCompany
         {
             OrganizationId = OtherOrganizationId, CompanyId = _apple.Id, Company = _apple, LastFetchedAt = Now

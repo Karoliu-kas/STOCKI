@@ -1,7 +1,5 @@
 namespace Stocki.Services.NewsApi;
 
-// NewsAPI JSON atsakymo struktūra: https://newsapi.org/docs/endpoints/everything
-
 internal sealed record NewsApiResponse(
     string? Status,
     string? Code,

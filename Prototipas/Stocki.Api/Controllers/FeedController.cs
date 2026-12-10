@@ -6,10 +6,6 @@ using Stocki.Core.News;
 
 namespace Stocki.Api.Controllers;
 
-/// <summary>
-/// Bendra organizacijos naujienų juosta: visų sekamų įmonių naujienos, naujausios viršuje,
-/// tik ne mažesnės svarbos nei organizacijos MinImportanceScore.
-/// </summary>
 [ApiController]
 [Authorize]
 [Route("api/feed")]

@@ -9,10 +9,6 @@ using Stocki.Core.Models;
 using Stocki.Evaluation;
 using Stocki.Services;
 
-// AI kokybės vertinimas: realus Gemini atsakymas lyginamas su žmogaus nustatytu tonu.
-// Paleidimas (iš Prototipas katalogo):  dotnet run --project Stocki.Evaluation -- evaluation/articles.json
-// Gemini raktas imamas iš to paties User Secrets kaip Stocki.Api arba iš aplinkos kintamojo Gemini__ApiKey.
-
 Console.OutputEncoding = Encoding.UTF8;
 
 var articlesPath = args.Length > 0 ? args[0] : Path.Combine("evaluation", "articles.json");
@@ -93,7 +89,6 @@ static async Task<IReadOnlyList<EvaluationArticle>> ReadArticlesAsync(string pat
     return await JsonSerializer.DeserializeAsync<List<EvaluationArticle>>(stream, options) ?? [];
 }
 
-// Įrašai su tuščiu arba netinkamu expectedSentiment praleidžiami
 static List<(EvaluationArticle Article, Sentiment Expected)> SelectArticlesWithExpectedSentiment(
     IReadOnlyList<EvaluationArticle> articles)
 {

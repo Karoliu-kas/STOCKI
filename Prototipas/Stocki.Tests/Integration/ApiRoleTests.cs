@@ -3,13 +3,10 @@ using Stocki.Services.Data;
 
 namespace Stocki.Tests.Integration;
 
-/// <summary>
-/// Rolės: tas pats veiksmas Viewer'iui grąžina 403, o Admin'ui pavyksta. Tikrina serveris, ne frontas.
-/// </summary>
 public sealed class ApiRoleTests : IDisposable
 {
     private const int AppleId = 1;
-    private const int AmdId = 8; // neseka nė viena organizacija
+    private const int AmdId = 8;
 
     private readonly StockiApiFactory _factory = new();
 

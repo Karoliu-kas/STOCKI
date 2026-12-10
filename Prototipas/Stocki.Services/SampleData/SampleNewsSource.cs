@@ -3,10 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.SampleData;
 
-/// <summary>
-/// Atsarginis naujienų šaltinis: grąžina pavyzdines naujienas vietoj NewsAPI.
-/// Įjungiamas nustatymu NewsApi:UseSampleData.
-/// </summary>
 internal sealed class SampleNewsSource(TimeProvider timeProvider) : INewsSource
 {
     private const string SourceName = "Stocki pavyzdiniai duomenys";

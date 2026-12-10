@@ -4,9 +4,6 @@ using Stocki.Services.Data;
 
 namespace Stocki.Tests.Services;
 
-/// <summary>
-/// Tikra SQLite duomenų bazė atmintyje (be failo) su seed duomenimis (organizacijos, vartotojai, įmonės).
-/// </summary>
 internal sealed class SqliteTestDatabase : IDisposable
 {
     private readonly SqliteConnection _connection = new("DataSource=:memory:");

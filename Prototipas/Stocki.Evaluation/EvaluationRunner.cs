@@ -3,9 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Evaluation;
 
-/// <summary>
-/// Kiekvieną straipsnį praleidžia per TIKRĄ Gemini analizę (tą patį NewsAnalyzer kaip sistemoje).
-/// </summary>
 public sealed class EvaluationRunner
 {
     private readonly NewsAnalyzer _analyzer;
@@ -31,7 +28,6 @@ public sealed class EvaluationRunner
             var outcome = await _analyzer.AnalyzeWithDetailsAsync(ToNewsItem(article), article.Company, cancellationToken);
             results.Add(new EvaluationResult(article, expected, outcome));
 
-            // Pauzė, kad nebūtų viršytas nemokamo Gemini plano užklausų per minutę limitas
             if (index < articles.Count - 1)
             {
                 await Task.Delay(_delayBetweenArticles, cancellationToken);

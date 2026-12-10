@@ -24,19 +24,18 @@ internal sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
         CreateCompany(10, "Rivian", "RIVN", "Rivian")
     ];
 
-    // Konkurencija abipusė, todėl kiekviena pora įrašoma į abi puses
     private static readonly (int CompanyId, int CompetitorId)[] CompetitorPairs =
     [
-        (1, 2), // Apple – Microsoft
-        (1, 6), // Apple – Alphabet
-        (2, 5), // Microsoft – Amazon
-        (2, 6), // Microsoft – Alphabet
-        (5, 6), // Amazon – Alphabet
-        (6, 7), // Alphabet – Meta
-        (3, 8), // Nvidia – AMD
-        (3, 9), // Nvidia – Intel
-        (8, 9), // AMD – Intel
-        (4, 10) // Tesla – Rivian
+        (1, 2),
+        (1, 6),
+        (2, 5),
+        (2, 6),
+        (5, 6),
+        (6, 7),
+        (3, 8),
+        (3, 9),
+        (8, 9),
+        (4, 10)
     ];
 
     public void Configure(EntityTypeBuilder<Company> builder)
@@ -60,8 +59,6 @@ internal sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
                 });
     }
 
-    // Pavadinimas derinamas su investiciniais žodžiais, kad nebūtų gaunamos nesusijusios naujienos
-    // (pvz. apie filmus "Apple TV" platformoje)
     private static Company CreateCompany(int id, string name, string ticker, string nameQuery) => new()
     {
         Id = id,

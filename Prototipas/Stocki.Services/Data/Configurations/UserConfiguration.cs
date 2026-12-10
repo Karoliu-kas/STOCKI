@@ -8,14 +8,12 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        // NOCASE – "Jonas" ir "jonas" laikomi tuo pačiu vartotoju
         builder.Property(user => user.Username)
             .HasMaxLength(32)
             .UseCollation("NOCASE");
 
         builder.HasIndex(user => user.Username).IsUnique();
 
-        // Rolė saugoma tekstu ("Admin"/"Viewer"), kad DB būtų lengva skaityti
         builder.Property(user => user.Role)
             .HasConversion<string>()
             .HasMaxLength(16);

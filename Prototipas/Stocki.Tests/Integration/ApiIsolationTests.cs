@@ -5,14 +5,10 @@ using Stocki.Services.Data;
 
 namespace Stocki.Tests.Integration;
 
-/// <summary>
-/// Organizacijų izoliacija API lygiu: A organizacijos vartotojas nurodo TEISINGĄ B įrašo ID,
-/// bet serveris organizaciją ima iš prisijungimo slapuko, todėl B duomenų negauna (404).
-/// </summary>
 public sealed class ApiIsolationTests : IDisposable
 {
     private const int AppleId = 1;
-    private const int TeslaId = 4; // seka tik B
+    private const int TeslaId = 4;
 
     private readonly StockiApiFactory _factory = new();
 
@@ -91,7 +87,6 @@ public sealed class ApiIsolationTests : IDisposable
         var adminA = await _factory.LoginAsync(SeedData.VuAdmin);
         var viewerB = await _factory.LoginAsync(SeedData.KaunasViewer);
 
-        // A administratorius bando keisti B sekamas įmones nurodydamas teisingus jų ID
         await adminA.DeleteAsync($"/api/companies/{TeslaId}/follow");
         await adminA.DeleteAsync($"/api/companies/{AppleId}/follow");
 

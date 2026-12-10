@@ -3,9 +3,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Tests.Fakes;
 
-/// <summary>
-/// Atkartoja tikros saugyklos taisyklę: kiekvienas metodas mato tik nurodytos organizacijos naujienas.
-/// </summary>
 internal sealed class InMemoryArticleRepository : IArticleRepository
 {
     public List<Article> Articles { get; } = [];

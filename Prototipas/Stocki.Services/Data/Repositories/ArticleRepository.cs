@@ -4,10 +4,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Services.Data.Repositories;
 
-/// <summary>
-/// Kiekviena užklausa prasideda nuo ForOrganization(...) – taip neįmanoma netyčia
-/// paimti kitos organizacijos naujienų, net jei žinomas jų ID.
-/// </summary>
 internal sealed class ArticleRepository : IArticleRepository
 {
     private readonly AppDbContext _dbContext;
@@ -34,7 +30,6 @@ internal sealed class ArticleRepository : IArticleRepository
         int maxCount,
         CancellationToken cancellationToken = default)
     {
-        // Į juostą patenka tik tų įmonių naujienos, kurias organizacija seka dabar
         var followedCompanyIds = _dbContext.OrganizationCompanies
             .Where(followed => followed.OrganizationId == organizationId)
             .Select(followed => followed.CompanyId);

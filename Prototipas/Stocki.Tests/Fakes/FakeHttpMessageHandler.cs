@@ -3,9 +3,6 @@ using System.Text;
 
 namespace Stocki.Tests.Fakes;
 
-/// <summary>
-/// Pakeičia tikrą HTTP ryšį: grąžina nurodytą atsakymą ir įsimena gautą užklausą.
-/// </summary>
 internal sealed class FakeHttpMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
 {
     public HttpRequestMessage? LastRequest { get; private set; }

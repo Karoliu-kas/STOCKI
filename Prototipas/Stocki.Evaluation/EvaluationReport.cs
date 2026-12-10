@@ -3,9 +3,6 @@ using System.Text;
 
 namespace Stocki.Evaluation;
 
-/// <summary>
-/// Rezultatų išvedimas: lentelė konsolėje, CSV failas ir bendri rodikliai.
-/// </summary>
 public static class EvaluationReport
 {
     private const int SummaryColumnWidth = 60;
@@ -73,7 +70,6 @@ public static class EvaluationReport
             builder.AppendLine(string.Join(';', columns.Select(EscapeCsv)));
         }
 
-        // UTF-8 su BOM, kad Excel teisingai rodytų lietuviškas raides; skyriklis ";" tinka lietuviškam Excel
         await File.WriteAllTextAsync(path, builder.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
     }
 

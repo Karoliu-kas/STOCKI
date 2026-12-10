@@ -6,10 +6,6 @@ public sealed class NewsApiOptions : IValidatableObject
 {
     public const string SectionName = "NewsApi";
 
-    /// <summary>
-    /// Atsarginis režimas: vietoj NewsAPI naudojamos pavyzdinės naujienos
-    /// (kai pasiektas užklausų limitas arba nėra interneto ryšio).
-    /// </summary>
     public bool UseSampleData { get; set; }
 
     [Required]

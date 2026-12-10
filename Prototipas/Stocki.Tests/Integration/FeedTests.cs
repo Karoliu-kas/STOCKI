@@ -7,15 +7,14 @@ namespace Stocki.Tests.Integration;
 public sealed class FeedTests : IDisposable
 {
     private const int AppleId = 1;
-    private const int MicrosoftId = 2; // seka tik A (VU)
-    private const int TeslaId = 4;     // seka tik B (Kaunas)
+    private const int MicrosoftId = 2;
+    private const int TeslaId = 4;
 
     private readonly StockiApiFactory _factory = new();
 
     [Fact]
     public async Task GetFeed_ReturnsOwnFollowedCompaniesNewestFirstWithCompanyName()
     {
-        // AddArticleAsync: kuo mažesnė svarba, tuo naujesnė naujiena
         await _factory.AddArticleAsync(SeedData.VuOrganizationId, AppleId, "https://news.com/apple", importance: 4);
         await _factory.AddArticleAsync(SeedData.VuOrganizationId, MicrosoftId, "https://news.com/msft", importance: 2);
         await _factory.AddArticleAsync(SeedData.KaunasOrganizationId, AppleId, "https://news.com/b-apple", importance: 3);
@@ -30,7 +29,6 @@ public sealed class FeedTests : IDisposable
     [Fact]
     public async Task GetFeed_ArticlesOfNotFollowedCompany_AreNotIncluded()
     {
-        // A organizacija turi seną Tesla naujieną, bet Tesla nebeseka
         await _factory.AddArticleAsync(SeedData.VuOrganizationId, TeslaId, "https://news.com/tesla");
         var viewerA = await _factory.LoginAsync(SeedData.VuViewer);
 

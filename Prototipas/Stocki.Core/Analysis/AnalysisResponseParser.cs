@@ -4,9 +4,6 @@ using Stocki.Core.Models;
 
 namespace Stocki.Core.Analysis;
 
-/// <summary>
-/// Patikrina AI atsakymą: jis turi būti JSON objektas su visais privalomais laukais.
-/// </summary>
 public static class AnalysisResponseParser
 {
     public const string SummaryField = "summary";
@@ -68,7 +65,6 @@ public static class AnalysisResponseParser
 
         var value = element.GetString();
 
-        // Lyginama tik su enum pavadinimais, kad skaičiai ("1") nebūtų priimti kaip emocija
         foreach (var candidate in Enum.GetValues<Sentiment>())
         {
             if (string.Equals(candidate.ToString(), value, StringComparison.OrdinalIgnoreCase))

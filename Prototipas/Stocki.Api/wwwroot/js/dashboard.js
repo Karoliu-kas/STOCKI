@@ -18,8 +18,6 @@ const settingsMessage = document.getElementById('settings-message');
 
 let currentUser = null;
 
-// ---------- Sekamos įmonės ----------
-
 async function loadCompanies() {
     try {
         const companies = await apiRequest('companies');
@@ -53,7 +51,6 @@ function createCompanyCard(company) {
         ])
     ]);
 
-    // Nebesekti gali tik administratorius
     if (isAdmin(currentUser)) {
         const removeButton = createElement('button', {
             className: 'button button--ghost',
@@ -91,8 +88,6 @@ async function changeFollow(companyId, method) {
     }
 }
 
-// ---------- Naujienų juosta ----------
-
 async function loadFeed() {
     try {
         const articles = await apiRequest('feed');
@@ -118,8 +113,6 @@ async function deleteArticle(article) {
     }
 }
 
-// ---------- Organizacijos nustatymai ----------
-
 async function loadSettings() {
     try {
         const settings = await apiRequest('organization/settings');
@@ -134,7 +127,6 @@ async function saveSettings(event) {
     hideMessage(settingsMessage);
 
     try {
-        // Ribas (1–10) tikrina serveris ir grąžina lietuvišką pranešimą; čia tik atmetami ne sveikieji skaičiai
         const value = Number(minImportanceInput.value);
         await apiRequest('organization/settings', {
             method: 'PUT',
@@ -142,7 +134,6 @@ async function saveSettings(event) {
         });
         showMessage(settingsMessage, 'Nustatymas išsaugotas.', 'success');
 
-        // Juosta perkraunama, kad iš karto būtų matyti nustatymo poveikis
         await loadFeed();
     } catch (error) {
         showMessage(settingsMessage, error.message, 'error');
@@ -156,7 +147,6 @@ settingsForm.addEventListener('submit', saveSettings);
 currentUser = await initHeader();
 
 if (currentUser) {
-    // Mygtukai slepiami tik patogumui – teises vis tiek tikrina serveris
     const admin = isAdmin(currentUser);
     openAddDialogButton.hidden = !admin;
     settingsSubmit.hidden = !admin;

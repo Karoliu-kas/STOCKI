@@ -1,19 +1,11 @@
 import { createElement } from './dom.js';
 
-// Bendras naujienų kortelių kodas: naudojamas įmonės puslapyje (company.js) ir naujienų juostoje (dashboard.js)
-
 const SENTIMENT_LABELS = {
     Positive: 'Teigiama',
     Neutral: 'Neutrali',
     Negative: 'Neigiama'
 };
 
-/**
- * Sukuria naujienos kortelę.
- * @param article naujiena iš API
- * @param options.showCompany ar rodyti įmonės pavadinimą (naujienų juostoje)
- * @param options.onDelete jei nurodyta – rodomas mygtukas „Ištrinti“ (tik administratoriui)
- */
 export function createArticleCard(article, { showCompany = false, onDelete } = {}) {
     const sentimentClass = `badge badge--${article.sentiment.toLowerCase()}`;
     const meta = [
@@ -45,7 +37,6 @@ export function createArticleCard(article, { showCompany = false, onDelete } = {
     ]);
 }
 
-// Nuoroda kuriama tik http(s) adresams, kad nebūtų galima įterpti "javascript:" nuorodos
 function createSourceLink(article) {
     const isSafeUrl = /^https?:\/\//i.test(article.url);
 

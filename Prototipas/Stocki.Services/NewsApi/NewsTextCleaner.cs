@@ -3,9 +3,6 @@ using System.Text.RegularExpressions;
 
 namespace Stocki.Services.NewsApi;
 
-/// <summary>
-/// Išvalo NewsAPI tekstą: pašalina HTML žymes, "[+1234 chars]" priedą ir perteklinius tarpus.
-/// </summary>
 internal static partial class NewsTextCleaner
 {
     public static string? Clean(string? text)

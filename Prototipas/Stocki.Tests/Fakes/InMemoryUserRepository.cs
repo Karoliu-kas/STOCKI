@@ -10,7 +10,6 @@ internal sealed class InMemoryUserRepository : IUserRepository
     public Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken = default) =>
         Task.FromResult(Users.SingleOrDefault(user => IsSameUsername(user, username)));
 
-    // Atkartoja duomenų bazės NOCASE palyginimą
     private static bool IsSameUsername(User user, string username) =>
         string.Equals(user.Username, username, StringComparison.OrdinalIgnoreCase);
 }
