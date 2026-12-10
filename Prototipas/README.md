@@ -9,8 +9,7 @@ ir savo nustatymą (minimalų rodomos naujienos svarbos balą).
 
 | Dokumentas | Turinys |
 |---|---|
-| [docs/PAAISKINIMAS.md](docs/PAAISKINIMAS.md) | Detalus kodo paaiškinimas: architektūra, užklausos kelias, SOLID, gynimo klausimai |
-| [docs/architektura-medziaga.md](docs/architektura-medziaga.md) | Medžiaga architektūros dokumentui: schema, komponentai, palyginimas su I etapu, testų sąrašas |
+| [Architektūros dokumentas](docs/Stocki%20architekturos%20dokumentas.pdf) | III etapo architektūros dokumentas (taip pat [.docx](docs/Stocki%20architekturos%20dokumentas.docx)) |
 | [docs/kokybes-atributas.md](docs/kokybes-atributas.md) | Kokybės atributas (patikimumas): tikslas, pakartojamas bandymas, rezultatai |
 | [docs/ai-ivertinimas.md](docs/ai-ivertinimas.md) | AI atsakymų kokybės vertinimas: kriterijus, paleidimas, rezultatai |
 
